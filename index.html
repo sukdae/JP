@@ -374,6 +374,246 @@ input[type=text]{background:var(--lacquer);border:1px solid var(--bronze-dim);co
 #evt h2{font-size:clamp(18px,calc(2.6 * var(--vw)),28px)}
 #evt p{margin:0;line-height:1.6;color:var(--paper)}
 #evt .fx{color:#f0d79a;font-weight:700}
+/* [Q-board] 판·칸·모형·배경 풍경: 옻칠 판에 청동 테두리·자개 결, 무리 색 타일, 사비 노을(겹산·부소산·백마강·석탑) */
+/* 배경 */
+.scene .sky{background:linear-gradient(#3e2c4c 0%,#7e4658 20%,#cf7a5c 42%,#f1b479 60%,#f6cf92 70%,#d98a60 84%,#6b3f46 100%)}
+.scene .sun circle{fill:#ffd9a0}.scene .sun .disc{fill:#ffeccb}
+.scene .sun,.scene .rglow{opacity:calc(1 - var(--dusk,0));transition:opacity 3s ease}
+.scene .m4{fill:#b77580;opacity:.42}
+.scene .m3{fill:#82505e;opacity:.7}
+.scene .haze{fill:#f2a97c;opacity:.14}
+.scene .m2{fill:#4c303b;opacity:.95}
+.scene .m1{fill:#2a1c22}
+.scene .tower{fill:#2a1c22;opacity:1}
+.scene .buso{fill:#1d1418}
+.scene .river{fill:#26303f}
+.scene .rglow rect{fill:#ffc98e;opacity:.42}
+.scene .shine rect{fill:#ffe0a8}
+.scene .reed{stroke:#140e10;stroke-width:3;stroke-linecap:round;fill:none}
+.scene .cloud{height:12px;border-radius:12px;background:linear-gradient(#fff1dc,#f2ad84);opacity:calc(.6 - .4 * var(--dusk,0))}
+.scene .cloud::before,.scene .cloud::after{content:'';position:absolute;border-radius:50%;background:linear-gradient(#fff4e4,#f6c49a 80%)}
+.scene .cloud::before{left:16%;bottom:5px;width:34%;height:220%}
+.scene .cloud::after{left:44%;bottom:4px;width:28%;height:160%}
+.scene .cloud.c3{top:6%;width:240px;left:-260px;animation-duration:170s;animation-delay:-110s;opacity:calc(.42 - .3 * var(--dusk,0))}
+/* 판: 옻칠 바탕 + 청동 겹테 */
+#game #board{background:linear-gradient(#1f130d,#0c0705);box-shadow:0 0 0 2px #d4ad62,0 0 0 4px #1a0e09,0 0 0 5px #8a6a3a,0 60px 80px rgba(0,0,0,.75)}
+#game .edge{background:linear-gradient(transparent 0 12%,rgba(232,196,120,.9) 12% 17%,transparent 17% 74%,rgba(201,162,90,.45) 74% 77%,transparent 77%),radial-gradient(circle,rgba(214,236,240,.42) 0 .9px,transparent 1.4px) 0 46%/10px 30% repeat-x,linear-gradient(#3c2016,#1e100b 55%,#0c0604);box-shadow:inset 0 2px 0 #d4ad62}
+#game .edge.left{background:linear-gradient(90deg,transparent 0 12%,rgba(232,196,120,.9) 12% 17%,transparent 17% 74%,rgba(201,162,90,.45) 74% 77%,transparent 77%),radial-gradient(circle,rgba(214,236,240,.42) 0 .9px,transparent 1.4px) 46% 0/30% 10px repeat-y,linear-gradient(90deg,#3c2016,#1e100b 55%,#0c0604);box-shadow:inset 2px 0 0 #d4ad62}
+#game .edge.right{background:linear-gradient(-90deg,transparent 0 12%,rgba(232,196,120,.9) 12% 17%,transparent 17% 74%,rgba(201,162,90,.45) 74% 77%,transparent 77%),radial-gradient(circle,rgba(214,236,240,.42) 0 .9px,transparent 1.4px) 54% 0/30% 10px repeat-y,linear-gradient(-90deg,#3c2016,#1e100b 55%,#0c0604);box-shadow:inset -2px 0 0 #d4ad62}
+#game .ctrHole{background:radial-gradient(ellipse at 50% 45%,rgba(255,222,170,.07),transparent 60%),conic-gradient(from 200deg,rgba(170,210,225,.07),rgba(225,185,225,.05),rgba(250,228,170,.07),rgba(160,220,200,.05),rgba(170,210,225,.07)),linear-gradient(160deg,#24160f,#100a07);box-shadow:inset 0 0 0 2px rgba(212,173,98,.6),inset 0 0 0 5px #120a07,inset 0 0 0 6px rgba(201,162,90,.32),inset 0 6px 14px rgba(0,0,0,.5)}
+#game > #center{border-radius:10px;border:1px solid rgba(212,173,98,.6);box-shadow:0 0 0 3px rgba(18,11,8,.9),0 0 0 4px rgba(201,162,90,.32),0 8px 30px rgba(0,0,0,.5)}
+/* 칸: 무리 색이 스민 옻칠 타일, 가는 청동 테 */
+#game .cell{--gc:#6b5640}
+#game .cell.qgP{--gc:var(--gP)}#game .cell.qgC{--gc:var(--gC)}#game .cell.qgT{--gc:var(--gT)}#game .cell.qgF{--gc:var(--gF)}#game .cell.qgS{--gc:var(--gS)}
+#game .cell.cardc{--gc:#a8844c}
+#game .cell{background:#231915;background:radial-gradient(120% 70% at 28% 0%,rgba(255,235,200,.10),transparent 60%),linear-gradient(165deg,color-mix(in srgb,var(--gc) 30%,#221914),color-mix(in srgb,var(--gc) 13%,#140e0b));box-shadow:inset 0 0 0 1px rgba(201,162,90,.3),inset 0 1px 0 rgba(255,236,200,.2),inset 0 -2px 3px rgba(0,0,0,.42)}
+#game .cell::before{background:#2a1c12;background:linear-gradient(color-mix(in srgb,var(--gc) 38%,#3a2416),#120a07);box-shadow:inset 0 1px 0 rgba(212,173,98,.45)}
+#game .cell .band{background-image:linear-gradient(rgba(255,250,235,.42),rgba(255,255,255,.06) 50%,rgba(0,0,0,.3))!important;border-bottom:1px solid rgba(240,215,154,.55)}
+#game .cell.qgate{box-shadow:inset 0 0 0 1px rgba(240,215,154,.75),inset 0 0 0 3px rgba(18,11,8,.7),inset 0 0 0 4px color-mix(in srgb,var(--gc) 70%,#f0d79a),inset 0 -2px 3px rgba(0,0,0,.42)}
+#game .cell.qgate .pr{color:#f0d79a}
+#game .cell.own{box-shadow:inset 0 0 0 2px var(--oc),inset 0 1px 0 rgba(255,236,200,.2),inset 0 -2px 3px rgba(0,0,0,.42)}
+/* 모서리 칸: 자개 빛 + 청동 겹테 */
+#game .cell.corner{background:#1a1210;background:radial-gradient(ellipse at 50% 42%,rgba(255,225,170,.12),transparent 66%),conic-gradient(from 210deg,rgba(170,210,225,.13),rgba(230,190,230,.09),rgba(250,230,170,.13),rgba(160,220,200,.09),rgba(170,210,225,.13)),linear-gradient(160deg,#2e1d15,#130b08);box-shadow:inset 0 0 0 1.5px #d4ad62,inset 0 0 0 3.5px rgba(18,11,8,.95),inset 0 0 0 4.5px rgba(201,162,90,.55),inset 0 -3px 5px rgba(0,0,0,.5)}
+#game .cell.corner::before{background:linear-gradient(#6b4c2a,#1a0f08);box-shadow:inset 0 1px 0 #d4ad62}
+#game #c0.corner{background:radial-gradient(circle at 50% 44%,rgba(246,206,112,.32),transparent 62%),conic-gradient(from 210deg,rgba(170,210,225,.13),rgba(230,190,230,.09),rgba(250,230,170,.13),rgba(160,220,200,.09),rgba(170,210,225,.13)),linear-gradient(160deg,#36231a,#160c08)}
+#game .cell.corner .nm{color:#e8c77e;text-shadow:0 1px 2px #000,0 0 6px rgba(201,162,90,.35)}
+/* 모형: 칸 위 그림자, 면마다 아래쪽 음영 */
+#game .mdl::before{content:'';position:absolute;left:8%;right:8%;top:12%;height:62%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.2) 70%,transparent);transform:translateZ(.5px)}
+#game .mdl i{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.35),inset 0 -1px 2px rgba(0,0,0,.22)}
+@media (prefers-reduced-motion:reduce){.scene .sun,.scene .rglow{transition:none}}
+/* [Q-card] 카드와 창: 한지·청동 테두리·낙관. 유물 카드, 쟁반 동전, 설명 창, 사건 두루마리, 끝 화면, 말풍선 */
+:root{--qcard-hanji:radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.55),transparent 45%),radial-gradient(circle at 70% 80%,rgba(160,130,80,.12),transparent 40%),repeating-linear-gradient(97deg,rgba(150,120,70,.05) 0 1px,transparent 1px 5px),repeating-linear-gradient(8deg,rgba(150,120,70,.04) 0 1px,transparent 1px 7px),linear-gradient(#f7efdc,#e9dcbd)}
+/* 쟁반: 오수전 더미 — 동전 옆면 두께와 테, 맨 위 동전은 네모 구멍과 안쪽 테 */
+.tray .pile .coin{background:radial-gradient(ellipse 62% 70% at 40% 32%,#f8e09a,#d3a94f 48%,#9a7030 78%,#6e4e20);
+  box-shadow:inset 0 0 0 .8px rgba(90,63,26,.65),0 1px 0 #7a5824,0 2px 0 #4e3616,0 2.6px 2px rgba(0,0,0,.42)}
+.tray .pile .coin:nth-child(3n){left:1px}.tray .pile .coin:nth-child(3n+2){left:-.6px}
+.tray .pile .coin.top{background:radial-gradient(ellipse 62% 70% at 40% 32%,#fbe6a8,#d8ae55 50%,#a07634 80%,#73521f)}
+.tray .pile .coin.top::before{content:'';position:absolute;inset:1.3px 2px;border-radius:50%;border:.8px solid rgba(110,78,32,.7);box-shadow:inset 0 .6px 0 rgba(255,240,190,.5)}
+.tray .pile .coin.top::after{width:5px;height:2.6px;border-radius:.5px;background:linear-gradient(#1e140a,#3a2812);box-shadow:0 0 0 .9px #b88d42,0 0 0 1.5px rgba(90,63,26,.75),0 .6px 0 1.5px rgba(255,236,180,.35)}
+.tray .more{font-family:var(--display);font-weight:700}
+/* 쟁반: 유물 카드 — 한지 바탕, 청동 두 줄 테두리, 붉은 도장 */
+.tray .relics .rc{position:relative;background:var(--qcard-hanji);border:1.5px solid #8a6a30;border-radius:3px;
+  box-shadow:inset 0 0 0 1px #fbf5e6,inset 0 0 0 2px rgba(154,122,62,.5),0 2px 4px rgba(0,0,0,.55),0 0 0 .5px rgba(0,0,0,.4)}
+.tray .relics .rc::after{content:'';position:absolute;right:2px;bottom:2px;width:5px;height:5px;border-radius:1px;background:var(--seal);box-shadow:inset 0 0 0 .7px rgba(255,220,200,.5);opacity:.9}
+.tray .relics .rc.live{border-color:#f5d27a;box-shadow:inset 0 0 0 1px #fbf5e6,0 0 8px 2px rgba(245,210,122,.8)}
+/* 큰 유물 카드(설명 창) */
+.relicbig{position:relative;margin:0}
+.relicbig .relicart{background:var(--qcard-hanji);border:2px solid #8a6a30;border-radius:5px;
+  box-shadow:inset 0 0 0 2px #fbf5e6,inset 0 0 0 3px rgba(154,122,62,.55),0 0 0 1px rgba(0,0,0,.5),0 5px 14px rgba(0,0,0,.5)}
+.relicbig::after{content:'百濟';position:absolute;right:5px;top:100px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;font-family:var(--hz);font-size:7px;line-height:1;writing-mode:vertical-rl;color:#fff4ea;background:var(--seal);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,230,215,.55);transform:rotate(-5deg);opacity:.92;pointer-events:none}
+.qcard_rel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.qcard_rel .qcard_tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+@media (max-width:340px){ .qcard_rel{grid-template-columns:1fr} .qcard_rel .relicbig{justify-self:center} }
+/* 설명 창: 옻칠 판에 청동 두 줄 테두리 */
+#sheet{background:linear-gradient(165deg,#30251f,#211915 65%,#1c1512);border-color:#b48f4e;
+  box-shadow:inset 0 0 0 3px #1b1513,inset 0 0 0 4px rgba(201,162,90,.32),-10px 0 40px rgba(0,0,0,.55)}
+#sheet h2{border-bottom:1px solid rgba(201,162,90,.4);padding-bottom:6px;color:#f3e6c6}
+#sheet h2.qcard_h{border-bottom:2px solid var(--qgc,var(--bronze))}
+#sheet[data-mode=card] h2,#sheet[data-mode=relic] h2{color:#f0d79a}
+#sheet .zh{border-left:2px solid rgba(201,162,90,.5);padding-left:8px}
+/* 사건 창: 두루마리 — 위아래 축이 가운데서 벌어지며 한지가 펼쳐진다 */
+#evt .in{max-width:min(600px,100%);width:100%;animation:none;max-height:100%;overflow:auto;padding:8px 0 2px;box-sizing:border-box}
+.qcard_scroll{position:relative;margin:0 12px}
+.qcard_paper{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 24px 12px;color:#2a1d14;background:var(--qcard-hanji);
+  box-shadow:inset 0 0 0 1px rgba(154,122,62,.35),inset 10px 0 12px -10px rgba(110,80,40,.35),inset -10px 0 12px -10px rgba(110,80,40,.35),0 8px 30px rgba(0,0,0,.6);
+  animation:qcard_unroll .55s cubic-bezier(.25,.8,.3,1) both}
+.qcard_paper > *{animation:qcard_ink .35s ease-out .32s both}
+.qcard_rod{position:absolute;left:-10px;right:-10px;height:10px;border-radius:5px;z-index:1;pointer-events:none;
+  background:linear-gradient(#6b4524,#b8865a 35%,#8a5c34 60%,#4a2e16);box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(40,24,10,.5)}
+.qcard_rod::before,.qcard_rod::after{content:'';position:absolute;top:-2px;width:9px;height:14px;border-radius:3px;background:linear-gradient(#e6c27a,#9a7438 55%,#5e431c);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.qcard_rod::before{left:-6px}.qcard_rod::after{right:-6px}
+.qcard_rod.t{top:-6px;animation:qcard_rodT .55s cubic-bezier(.25,.8,.3,1) both}
+.qcard_rod.b{bottom:-6px;animation:qcard_rodB .55s cubic-bezier(.25,.8,.3,1) both}
+@keyframes qcard_unroll{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes qcard_rodT{from{top:calc(50% - 5px)}to{top:-6px}}
+@keyframes qcard_rodB{from{bottom:calc(50% - 5px)}to{bottom:-6px}}
+@keyframes qcard_ink{from{opacity:0;transform:translateY(3px)}}
+.qcard_paper .qcard_meta{font-size:12px;color:#7d6a50}
+#evt .qcard_paper .yr{display:flex;align-items:center;justify-content:center;gap:12px;color:#7a2a1c;line-height:1.05;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#evt .qcard_paper .yr::before,#evt .qcard_paper .yr::after{content:'';flex:0 1 60px;height:1px;background:linear-gradient(90deg,transparent,#9a7a3e)}
+#evt .qcard_paper .yr::after{background:linear-gradient(90deg,#9a7a3e,transparent)}
+#evt .qcard_paper h2{color:#2a1d14}
+#evt .qcard_paper .tag{box-shadow:0 0 0 1px rgba(42,29,20,.35)}
+#evt .qcard_paper .zh{color:#4a3022;border-top:1px solid rgba(154,122,62,.4);border-bottom:1px solid rgba(154,122,62,.4);padding:3px 0}
+#evt .qcard_paper p{color:#3a2a1e}
+#evt .qcard_paper .fx{color:#6b2a1c;background:rgba(201,162,90,.2);border:1px solid rgba(154,122,62,.55);border-radius:4px;padding:3px 10px;align-self:center}
+#evt .qcard_paper .src{color:#6e5a40 !important}
+.qcard_seal{position:absolute;right:10px;top:10px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--hz);font-size:11px;line-height:1;color:#fff4ea;background:var(--seal);border-radius:3px;
+  box-shadow:inset 0 0 0 1.5px rgba(255,230,215,.6),inset 0 0 0 3px var(--seal),inset 0 0 0 3.6px rgba(255,230,215,.35);transform:rotate(6deg);opacity:.88;animation:qcard_stamp .3s ease-out .5s both}
+@keyframes qcard_stamp{from{opacity:0;transform:rotate(6deg) scale(1.6)}}
+#evt .qcard_hint{text-align:center;margin-top:12px}
+/* 끝 화면: 순위 카드와 '오늘 만난 사비' */
+#over .sc{background:linear-gradient(100deg,rgba(42,32,26,.92),rgba(24,18,15,.9));border-color:rgba(154,122,62,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.35)}
+#over .sc.win{border-color:#e0b85a;background:linear-gradient(100deg,rgba(201,162,90,.3),rgba(27,21,19,.88) 70%);box-shadow:0 0 0 1px #e0b85a inset,0 0 14px rgba(224,184,90,.28)}
+#over .sc .rk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#2a1a08;background:radial-gradient(circle at 35% 30%,#8a7a62,#4a3c30);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.12)}
+#over .sc:nth-child(1) .rk{background:radial-gradient(circle at 35% 30%,#fbe3a0,#c9a25a 60%,#8a6428)}
+#over .sc:nth-child(2) .rk{background:radial-gradient(circle at 35% 30%,#f2f2ee,#b8bcc0 60%,#7d8288)}
+#over .sc:nth-child(3) .rk{background:radial-gradient(circle at 35% 30%,#f0c49a,#b07a4a 60%,#6e4626)}
+#over .sc:nth-child(n+4) .rk{color:var(--paper)}
+.sabi{position:relative;background:var(--qcard-hanji);border:2px solid #8a6a30;
+  box-shadow:0 10px 40px rgba(0,0,0,.6),inset 0 0 0 3px #f8f0dd,inset 0 0 0 4px rgba(154,122,62,.5)}
+.sabi::before{content:'泗沘';position:absolute;right:12px;top:10px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--hz);font-size:10px;line-height:1;color:#fff4ea;background:var(--seal);border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(255,230,215,.6);transform:rotate(5deg);opacity:.85;pointer-events:none}
+.sabi h4{display:flex;align-items:center;gap:6px}
+.sabi h4::before{content:'';width:5px;height:5px;transform:rotate(45deg);background:#9a7a3e;flex:none}
+.sabi figure .relicart{background:var(--qcard-hanji);border-color:#8a6a30;box-shadow:inset 0 0 0 1.5px #fbf5e6,inset 0 0 0 2.5px rgba(154,122,62,.45),0 2px 5px rgba(0,0,0,.25)}
+/* 말풍선(toastSay): 옻칠 바탕, 청동 두 줄 테 */
+#bubble{background:linear-gradient(#2e231d,#17100c);border:1px solid rgba(201,162,90,.7);
+  box-shadow:inset 0 0 0 2px rgba(23,16,12,.9),inset 0 0 0 3px rgba(201,162,90,.22),0 3px 10px rgba(0,0,0,.5);text-shadow:0 1px 2px #000}
+@media (prefers-reduced-motion:reduce){ .qcard_paper,.qcard_paper > *,.qcard_rod.t,.qcard_rod.b,.qcard_seal{animation:none} }
+/* [Q-char] 말(인물)과 플레이어 카드 */
+.qchar_medal{display:none}
+.pc .pl .face .qchar_medal{display:inline}
+.tk.cur .ch .chibi{animation:qchar_breathe 2.8s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes qchar_breathe{50%{transform:scale(1.03,1.045)}}
+.tk.cur .ch::before{content:'';position:absolute;left:50%;bottom:0;width:130%;height:26%;transform:translate(-50%,45%);border-radius:50%;background:radial-gradient(closest-side,rgba(245,215,140,.75),rgba(245,215,140,0));z-index:-1;pointer-events:none}
+.pc .pl{background:radial-gradient(120% 70% at 50% 0%,rgba(110,80,52,.55),transparent 70%),linear-gradient(165deg,rgba(58,43,34,.97),rgba(26,19,16,.97));border-color:#8c7244;box-shadow:inset 0 1px 0 rgba(255,236,190,.16),inset 0 0 0 1px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.5)}
+.pc .pl::before{content:'';position:absolute;inset:4px;border:1px solid rgba(201,162,90,.26);border-radius:7px;pointer-events:none}
+.pc .pl.cur{border-color:#f0cf7e;background:radial-gradient(120% 70% at 50% 0%,rgba(170,120,60,.6),transparent 72%),linear-gradient(165deg,rgba(74,54,38,.97),rgba(32,23,18,.97));box-shadow:inset 0 1px 0 rgba(255,240,200,.3),0 0 0 1px #c9a25a,0 0 16px 3px rgba(240,200,110,.5),0 4px 12px rgba(0,0,0,.5)}
+.pc .pl.cur::before{border-color:rgba(240,207,126,.5)}
+.pc .pl .face .chibi{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.7))}
+.pc .pl.out .face{filter:grayscale(.85)}
+.pc .pl b{color:var(--paper);text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.6);letter-spacing:.02em}
+.pc .pl.cur b{color:#fbe3a6}
+.pc .pl .cash{color:#f0cf7e;text-shadow:0 1px 2px #000;font-variant-numeric:tabular-nums}
+.pc .pl:not(.out) .cash::before{content:'';display:inline-block;width:.72em;height:.72em;margin-right:.28em;vertical-align:-.04em;border-radius:50%;background:radial-gradient(circle,transparent 0 22%,#9a7420 23% 30%,#e0b84a 31% 75%,#7d5e1c 76%);box-shadow:0 1px 1px rgba(0,0,0,.6)}
+.pc .pl .rank{color:#cfc1a3;text-shadow:0 1px 1px rgba(0,0,0,.8)}
+@media (prefers-reduced-motion:reduce){.tk.cur .ch .chibi{animation:none}}
+
+/* [Q-ui] 버튼·패널(옻칠+청동 테두리+광택), 로비 등장, 시대 띠 두루마리, 던지기 게이지, 결과 글자, 말 이동, 왕채 */
+.btn{background:linear-gradient(180deg,rgba(255,226,170,.13),rgba(255,226,170,.03) 46%,rgba(0,0,0,0) 54%),linear-gradient(180deg,#33271f,#1b1411 70%,#140f0c);border:1px solid #b48a45;
+  box-shadow:inset 0 1px 0 rgba(255,228,170,.28),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 -2px 0 rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.35);transition:transform .08s ease,box-shadow .12s ease,filter .12s ease}
+.btn.main{background:linear-gradient(180deg,rgba(255,250,225,.5),rgba(255,250,225,.08) 45%,rgba(0,0,0,0) 55%),linear-gradient(180deg,#e3bf74,#c9a25a 50%,#9c7434);border-color:#f0d79a;color:var(--lacquer);text-shadow:0 1px 0 rgba(255,240,200,.45);
+  box-shadow:inset 0 1px 0 rgba(255,250,225,.6),inset 0 -2px 0 rgba(90,60,20,.45),0 0 0 1px rgba(60,40,15,.7),0 3px 8px rgba(0,0,0,.4)}
+@media (hover:hover){.btn:not(:disabled):hover{filter:brightness(1.1)}}
+.btn:not(:disabled):active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.5)}
+.btn.main:not(:disabled):active{box-shadow:inset 0 2px 5px rgba(80,50,10,.6),0 0 0 1px rgba(60,40,15,.7)}
+.btn:focus-visible{outline:2px solid #f0d79a;outline-offset:2px}
+.btn.big{position:relative}
+.btn.big::after{content:'';position:absolute;inset:3px;border:1px solid rgba(255,236,190,.3);border-radius:7px;pointer-events:none}
+.btn.main.big::after{border-color:rgba(90,60,20,.4)}
+#lobby #goSingle{box-shadow:inset 0 1px 0 rgba(255,250,225,.6),inset 0 -2px 0 rgba(90,60,20,.45),0 0 0 1px rgba(60,40,15,.7),0 6px 20px rgba(0,0,0,.45)}
+#lobby #goMulti{background:linear-gradient(180deg,rgba(255,226,170,.13),rgba(255,226,170,.03) 46%,rgba(0,0,0,0) 54%),linear-gradient(180deg,rgba(51,39,31,.92),rgba(20,15,12,.9));color:#f0d79a;border-color:var(--bronze)}
+#lobby #menuMain .row .btn,#lobby .btn.back{background:linear-gradient(180deg,rgba(255,226,170,.12),rgba(0,0,0,0) 50%),linear-gradient(180deg,rgba(51,39,31,.88),rgba(20,15,12,.86))}
+#lobby .panel{position:relative;border:1px solid #9a7a3e;border-radius:10px;background:linear-gradient(180deg,rgba(255,226,170,.06),rgba(0,0,0,0) 30%),linear-gradient(160deg,rgba(48,36,30,.95),rgba(28,20,17,.95));
+  box-shadow:inset 0 1px 0 rgba(255,228,170,.18),inset 0 0 0 3px rgba(18,12,9,.55),inset 0 0 0 4px rgba(201,162,90,.22),0 10px 30px rgba(0,0,0,.5)}
+#lobby .panel::before{content:'';position:absolute;inset:6px;pointer-events:none;border-radius:4px;
+  background:linear-gradient(#c9a25a,#c9a25a) top left/12px 1.5px no-repeat,linear-gradient(#c9a25a,#c9a25a) top left/1.5px 12px no-repeat,linear-gradient(#c9a25a,#c9a25a) top right/12px 1.5px no-repeat,linear-gradient(#c9a25a,#c9a25a) top right/1.5px 12px no-repeat,
+  linear-gradient(#c9a25a,#c9a25a) bottom left/12px 1.5px no-repeat,linear-gradient(#c9a25a,#c9a25a) bottom left/1.5px 12px no-repeat,linear-gradient(#c9a25a,#c9a25a) bottom right/12px 1.5px no-repeat,linear-gradient(#c9a25a,#c9a25a) bottom right/1.5px 12px no-repeat;opacity:.7}
+#lobby .lvrow label{background:linear-gradient(rgba(51,39,31,.85),rgba(22,16,13,.85));box-shadow:inset 0 1px 0 rgba(255,228,170,.15),0 1px 2px rgba(0,0,0,.4);transition:background .15s,box-shadow .15s,transform .08s}
+#lobby .lvrow label:active{transform:translateY(1px)}
+#lobby .lvrow label:has(input:checked){background:linear-gradient(rgba(255,250,225,.45),rgba(255,250,225,.05) 50%,rgba(0,0,0,0) 55%),linear-gradient(#e3bf74,#c9a25a 55%,#a07a38);border-color:#f0d79a;box-shadow:inset 0 1px 0 rgba(255,250,225,.6),0 0 0 1px rgba(60,40,15,.6),0 0 8px rgba(240,200,110,.3)}
+#lobby .mark{text-shadow:0 2px 14px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5),0 0 26px rgba(240,200,110,.25)}
+#lobby:not(.sub) .mark::after{content:'';display:block;width:230px;height:7px;margin:.18em auto 0;background:radial-gradient(circle,#e8c98a 0 2.5px,transparent 3px) center/7px 7px no-repeat,linear-gradient(90deg,transparent,rgba(232,201,138,.8) 30%,rgba(232,201,138,.8) 70%,transparent) center/100% 1px no-repeat}
+#lobby:not(.sub) .mark{animation:quiMark .9s cubic-bezier(.2,.7,.2,1) both}
+#lobby:not(.sub) .mark small,#lobby:not(.sub) .mark::after{animation:quiFade .7s .45s both}
+#lobby .menu:not([hidden]) > *{animation:quiRise .5s cubic-bezier(.2,.7,.2,1) both}
+#lobby #menuMain > :nth-child(1){animation-delay:.35s}#lobby #menuMain > :nth-child(2){animation-delay:.45s}#lobby #menuMain > :nth-child(3){animation-delay:.55s}
+#lobby #menuSingle > :nth-child(2),#lobby #menuMulti > :nth-child(2){animation-delay:.08s}#lobby #menuMulti > :nth-child(3){animation-delay:.16s}
+@keyframes quiMark{from{opacity:0;transform:translateY(10px) scale(.96);letter-spacing:.3em}to{opacity:1;transform:none;letter-spacing:.12em}}
+@keyframes quiFade{from{opacity:0}}
+@keyframes quiRise{from{opacity:0;transform:translateY(12px)}}
+/* 왼쪽 도구 · 판 소식 */
+#sideL .tools .btn.ico{background:linear-gradient(180deg,rgba(255,226,170,.14),rgba(0,0,0,0) 50%),linear-gradient(180deg,rgba(51,39,31,.92),rgba(20,15,12,.9))}
+#sideL .tools .btn.ico.on{background:linear-gradient(rgba(255,250,225,.45),rgba(255,250,225,.05) 50%,rgba(0,0,0,0) 55%),linear-gradient(#e3bf74,#c9a25a 55%,#a07a38);color:var(--lacquer)}
+#sideL .tools .btn.ico.arm{background:linear-gradient(rgba(255,220,200,.25),rgba(0,0,0,0) 50%),linear-gradient(#b84638,#8e3328 60%,#6a241c);border-color:#e2574c}
+#sideR #liveLog{background:linear-gradient(180deg,rgba(40,30,24,.74),rgba(20,14,11,.6));border:1px solid rgba(154,122,62,.55);box-shadow:inset 0 1px 0 rgba(255,228,170,.12),0 2px 8px rgba(0,0,0,.35)}
+#liveLog > div{position:relative;padding-left:7px}
+#liveLog > div + div{border-top:1px solid rgba(201,162,90,.12);padding-top:3px}
+#liveLog > div.new::before{content:'';position:absolute;left:0;top:.55em;width:4px;height:4px;background:#e0b85a;transform:rotate(45deg)}
+#liveLog > div.qui_fresh{animation:quiLog .5s ease-out}
+@keyframes quiLog{from{opacity:0;transform:translateX(-6px);color:#f0d79a}}
+/* 시대 띠: 연표 두루마리 (양 끝 나무 축 + 청동 마개) */
+#game #eraBar{border-radius:3px;border-top:1px solid rgba(201,162,90,.7);border-bottom:1px solid rgba(201,162,90,.7);
+  background:linear-gradient(180deg,rgba(255,236,200,.07),rgba(0,0,0,0) 40%,rgba(0,0,0,.18)),repeating-linear-gradient(90deg,rgba(255,236,200,.025) 0 2px,transparent 2px 5px),linear-gradient(180deg,rgba(46,34,26,.92),rgba(26,18,14,.9));
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.25),inset 0 -2px 0 rgba(0,0,0,.25),0 3px 10px rgba(0,0,0,.45)}
+#game #eraBar::before,#game #eraBar::after{content:'';position:absolute;top:-4px;bottom:-4px;width:9px;border-radius:4px;pointer-events:none;
+  background:linear-gradient(#e0b85a,#8a6428) top/100% 4px no-repeat,linear-gradient(#8a6428,#e0b85a) bottom/100% 4px no-repeat,linear-gradient(90deg,#3a2414,#8a5a32 40%,#c48a52 55%,#5a3a20);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.5)}
+#game #eraBar::before{left:-7px}#game #eraBar::after{right:-7px}
+#game #eraBar #era span{position:relative}
+#game #eraBar #era span.now{background:linear-gradient(180deg,rgba(224,184,90,0),rgba(224,184,90,.16));border-radius:2px 2px 0 0;text-shadow:0 0 6px rgba(240,200,110,.5)}
+#game #eraBar #era span.now::after{content:'';position:absolute;left:50%;bottom:-4px;width:5px;height:5px;margin-left:-2.5px;background:#c0533f;box-shadow:0 0 0 1px rgba(255,220,180,.5);transform:rotate(45deg)}
+/* 던지기 줄 */
+#game > #center #actrow .btn.throwbtn{background:linear-gradient(180deg,rgba(255,226,170,.1),rgba(0,0,0,0) 45%),linear-gradient(#2c221c,#16100d);border:1.5px solid #c9a25a;
+  box-shadow:inset 0 1px 0 rgba(255,228,170,.25),inset 0 0 0 1px rgba(0,0,0,.5),inset 0 -3px 6px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.45);transition:box-shadow .1s,border-color .1s,transform .08s}
+#actrow .throwbtn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(240,215,154,.4) 0 1px,transparent 1px 10%)}
+#actrow .throwbtn .sweet{background:repeating-linear-gradient(135deg,rgba(80,170,160,.6) 0 4px,rgba(63,138,134,.42) 4px 8px);border-left:2px solid #9fe6dc;border-right:2px solid #9fe6dc;box-shadow:inset 0 0 8px rgba(160,240,230,.35)}
+#actrow .throwbtn.big .sweet{background:repeating-linear-gradient(135deg,rgba(236,100,86,.62) 0 4px,rgba(200,70,58,.45) 4px 8px);border-color:#ffb0a6;box-shadow:inset 0 0 8px rgba(255,170,160,.35)}
+#actrow .throwbtn .fill{background:linear-gradient(90deg,rgba(140,104,48,.85),rgba(232,190,96,.95) 85%,#fff1c4);box-shadow:2px 0 8px rgba(255,220,140,.75)}
+#game > #center #actrow .btn.throwbtn.qui_hold{transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5)}
+#game > #center #actrow .btn.throwbtn.qui_in{border-color:#9fe6dc;box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 12px rgba(120,220,210,.6)}
+#game > #center #actrow .btn.throwbtn.big.qui_in{border-color:#ffb0a6;box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 12px rgba(255,120,100,.6)}
+#actrow .throwbtn.qui_in .lbl{color:#fff8e0}
+#actrow .modeseg{border-color:#9a7a3e;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+#actrow .modeseg .seg{background:linear-gradient(180deg,rgba(255,226,170,.08),rgba(0,0,0,0) 50%),linear-gradient(#2c221c,#1a1310)}
+#actrow .modeseg .seg.on{background:linear-gradient(rgba(255,250,225,.45),rgba(255,250,225,.05) 50%,rgba(0,0,0,0) 55%),linear-gradient(#e3bf74,#c9a25a 55%,#a07a38)}
+#actrow .modeseg .seg.big.on{background:linear-gradient(rgba(255,220,200,.3),rgba(0,0,0,0) 50%),linear-gradient(#d0604f,#a23a2e 55%,#7e2a21)}
+/* 결과 글자 등장 */
+#game > #center #result.qui_pop{animation:quiRes calc(.55s * var(--qd,1)) cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 60%}
+#game > #center #result.qui_pop .badge{animation:quiFade calc(.35s * var(--qd,1)) calc(.25s * var(--qd,1)) both}
+@keyframes quiRes{0%{opacity:0;transform:translateY(-.2em) scale(1.25)}55%{opacity:1;transform:translateY(0) scale(.96)}78%{transform:scale(1.03)}100%{transform:none}}
+#game > #center #result.qui_king .hz{color:#f7d98a;text-shadow:0 0 10px rgba(245,200,90,.7),0 2px 6px #000}
+#game > #center #result .badge.king{background:linear-gradient(#f5d88e,#d9ad55 55%,#b48638);box-shadow:inset 0 1px 0 rgba(255,250,225,.6),0 0 6px rgba(245,200,90,.45)}
+/* 왕채: 금빛 */
+#game > #center.kingglow{animation:quiKglow calc(1.3s * var(--qd,1)) ease-out}
+@keyframes quiKglow{22%{box-shadow:0 0 0 2px #f5d27a,0 0 0 5px rgba(245,200,90,.35),0 0 46px 12px rgba(245,200,90,.5),inset 0 0 30px rgba(245,200,90,.22)}}
+#game .kingburst{color:#f7d98a;text-shadow:0 0 16px rgba(245,200,90,.85),0 0 3px #fff2c8,0 2px 6px #000;animation-duration:calc(1.45s * var(--qd,1))}
+#game .kingburst::before{content:'';position:absolute;left:50%;top:40%;width:2.6em;height:2.6em;margin:-1.3em 0 0 -1.3em;z-index:-1;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,220,130,.55) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:quiRays calc(1.45s * var(--qd,1)) ease-out forwards}
+#game .kingburst::after{content:'';position:absolute;left:50%;top:40%;width:1.4em;height:1.4em;margin:-.7em 0 0 -.7em;z-index:-1;border-radius:50%;border:2px solid rgba(255,226,150,.8);animation:quiRing calc(1s * var(--qd,1)) ease-out forwards}
+@keyframes quiRays{0%{opacity:0;transform:scale(.3) rotate(0)}25%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(40deg)}}
+@keyframes quiRing{0%{opacity:0;transform:scale(.4)}15%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
+/* 말 이동: 칸마다 통통 (눌림·늘어남) + 뛸 때만 보이는 발밑 그림자 */
+#game .tk{transition:left var(--qstep,330ms) cubic-bezier(.4,0,.3,1),top var(--qstep,330ms) cubic-bezier(.4,0,.3,1)}
+#game .tk .ch{transform-origin:50% 100%}
+#game .tk.hop .ch{animation:quiHop calc(var(--qstep,330ms) * .95) linear}
+@keyframes quiHop{0%{transform:none}12%{transform:scale(1.07,.92);animation-timing-function:cubic-bezier(.2,.6,.4,1)}50%{transform:translateY(-50%) scale(.96,1.05);animation-timing-function:cubic-bezier(.6,0,.8,.4)}85%{transform:scale(1.09,.9)}100%{transform:none}}
+#game .tk::before{content:'';position:absolute;left:calc(var(--bw,600px) / 9 * -.17);top:calc(var(--bw,600px) / 9 * -.05);width:calc(var(--bw,600px) / 9 * .34);height:calc(var(--bw,600px) / 9 * .1);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);opacity:0;pointer-events:none}
+#game .tk.hop::before{animation:quiHopSh calc(var(--qstep,330ms) * .95) linear}
+@keyframes quiHopSh{0%,100%{opacity:.85;transform:none}50%{opacity:.4;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){
+  #lobby .mark,#lobby .mark small,#lobby .mark::after,#lobby .menu > *,#liveLog > div.qui_fresh,#game > #center #result.qui_pop,#game > #center #result.qui_pop .badge,#game .kingburst::before,#game .kingburst::after,#game .tk.hop .ch,#game .tk.hop::before,#game > #center.kingglow{animation:none!important}
+  .btn,#game .tk{transition:none}
+}
 /* 이야기 장면: 800×450 고정 무대(fitStage)에 SVG로 그린 밤의 만복사 불당 + 한 글자씩 나오는 자막 */
 #story{position:fixed;inset:0;z-index:40;overflow:hidden;background:#24180f;cursor:pointer;animation:stIn .6s ease;-webkit-user-select:none;user-select:none}
 #storyStg{position:absolute;left:50%;top:50%;width:800px;height:450px;transform:translate(-50%,-50%) scale(var(--sc,1));transform-origin:50% 50%}
@@ -512,7 +752,7 @@ td:first-child,th:first-child{text-align:left}
 </section>
 
 <div id="safeProbe" aria-hidden="true" style="position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"></div>
-<section id="game" hidden><div class="scene" aria-hidden="true"><div class="sky"></div><div class="dusk"></div><div class="cloud c1"></div><div class="cloud c2"></div><svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><path class="m3" d="M0 330 L120 270 L260 300 L420 230 L560 280 L700 240 L860 290 L1000 220 L1180 280 L1320 245 L1480 285 L1600 260 L1600 500 L0 500Z"/><path class="m2" d="M0 370 Q180 300 360 345 T720 330 Q900 280 1080 340 T1600 320 L1600 500 L0 500Z"/><g class="tower"><rect x="1210" y="250" width="16" height="70"/><path d="M1196 262h44l-6 -8h-32zM1198 282h40l-6 -7h-28zM1200 300h36l-5 -6h-26zM1202 316h32l-5 -6h-22z"/></g><path class="m1" d="M0 410 Q260 360 520 395 T1040 390 Q1300 350 1600 385 L1600 500 L0 500Z"/><rect class="river" x="0" y="440" width="1600" height="60"/><g class="shine"><rect x="200" y="452" width="90" height="2"/><rect x="620" y="466" width="140" height="2"/><rect x="1100" y="458" width="110" height="2"/><rect x="1380" y="474" width="70" height="2"/></g></svg></div><div id="eraBar"><div id="era"></div><div id="eraCap"></div></div><div id="sideL"><div class="tools"><button class="btn ico" id="fsBtn" aria-label="전체화면" title="전체화면"></button><button class="btn ico" id="rulesBtn2" aria-label="규칙" title="규칙">?</button><button class="btn ico" id="fastBtn" aria-label="컴퓨터 차례 빨리감기" title="컴퓨터 차례 빨리감기"></button><button class="btn ico" id="sndBtn" aria-label="소리" title="소리"></button><button class="btn ico" id="exitBtn" aria-label="나가기" title="나가기"></button></div></div><div id="sideR"><div id="liveLog" aria-live="polite"></div></div><div class="pc tl" id="pc0"></div><div class="pc tr" id="pc1"></div><div class="pc br" id="pc2"></div><div class="pc bl" id="pc3"></div><div class="tray tl" id="tr0"></div><div class="tray tr" id="tr1"></div><div class="tray br" id="tr2"></div><div class="tray bl" id="tr3"></div><div id="board"></div></section>
+<section id="game" hidden><div class="scene" aria-hidden="true"><div class="sky"></div><div class="dusk"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><g class="sun"><circle cx="1050" cy="262" r="170" opacity=".10"/><circle cx="1050" cy="262" r="105" opacity=".16"/><circle cx="1050" cy="262" r="60" opacity=".26"/><circle class="disc" cx="1050" cy="262" r="30"/></g><path class="m4" d="M0 292 Q70 262 140 276 T300 254 T460 268 T620 240 T800 262 T980 236 T1160 258 T1340 242 T1500 262 T1600 250 V500H0Z"/><path class="m3" d="M0 330 Q90 286 180 306 T360 282 T560 300 T740 270 T940 304 T1120 278 T1320 300 T1500 284 T1600 296 V500H0Z"/><rect class="haze" x="0" y="296" width="1600" height="70"/><path class="m2" d="M0 370 Q160 318 330 350 T660 336 Q820 300 960 334 T1260 326 T1600 340 V500H0Z"/><path class="m1" d="M0 404 Q200 376 420 394 T840 390 Q1040 370 1200 364 Q1240 360 1290 366 Q1440 378 1600 388 V500H0Z"/><g class="tower"><rect x="1204" y="357" width="52" height="5"/><rect x="1209" y="352" width="42" height="5"/><rect x="1217" y="326" width="26" height="26"/><path d="M1195 324.5 Q1230 327 1265 324.5 L1260 322 Q1230 323.8 1200 322Z"/><rect x="1220.5" y="313" width="19" height="9"/><path d="M1200 311.5 Q1230 314 1260 311.5 L1255 309 Q1230 310.8 1205 309Z"/><rect x="1222" y="301" width="16" height="8"/><path d="M1204 299.5 Q1230 302 1256 299.5 L1251 297 Q1230 298.8 1209 297Z"/><rect x="1223.5" y="290" width="13" height="7"/><path d="M1207.5 288.5 Q1230 291 1252.5 288.5 L1247.5 286 Q1230 287.8 1212.5 286Z"/><rect x="1224.5" y="280" width="11" height="6"/><path d="M1210.5 278.5 Q1230 281 1249.5 278.5 L1244.5 276 Q1230 277.8 1215.5 276Z"/><rect x="1228.8" y="260" width="2.4" height="16"/><rect x="1226" y="273" width="8" height="3" rx="1"/><circle cx="1230" cy="259" r="2"/></g><path class="buso" d="M60 440 Q90 410 110 398 Q125 380 140 385 Q155 362 170 367 Q185 344 200 348 Q215 327 230 332 Q245 314 260 319 Q275 306 290 311 Q305 305 320 309 Q335 305 350 313 Q365 309 380 324 Q395 319 410 339 Q425 334 440 357 Q455 353 470 378 Q485 373 500 397 Q515 393 530 410 Q545 406 560 412 L568 428 L564 442 L574 458 L570 440Z"/><rect class="river" x="0" y="432" width="1600" height="68"/><g class="rglow"><rect x="0" y="432" width="1600" height="4" opacity=".55"/><rect x="990" y="440" width="120" height="3"/><rect x="1005" y="450" width="90" height="3"/><rect x="1018" y="461" width="64" height="2.5"/><rect x="1028" y="474" width="44" height="2.5"/><rect x="1036" y="488" width="28" height="2"/></g><g class="shine"><rect x="200" y="452" width="90" height="2"/><rect x="640" y="466" width="140" height="2"/><rect x="1060" y="456" width="70" height="2"/><rect x="1380" y="474" width="70" height="2"/></g><path class="reed" d="M30 500 L36 470 M44 500 L42 462 M56 500 L62 474 M1540 500 L1546 466 M1556 500 L1552 458 M1570 500 L1578 472"/></svg></div><div id="eraBar"><div id="era"></div><div id="eraCap"></div></div><div id="sideL"><div class="tools"><button class="btn ico" id="fsBtn" aria-label="전체화면" title="전체화면"></button><button class="btn ico" id="rulesBtn2" aria-label="규칙" title="규칙">?</button><button class="btn ico" id="fastBtn" aria-label="컴퓨터 차례 빨리감기" title="컴퓨터 차례 빨리감기"></button><button class="btn ico" id="sndBtn" aria-label="소리" title="소리"></button><button class="btn ico" id="exitBtn" aria-label="나가기" title="나가기"></button></div></div><div id="sideR"><div id="liveLog" aria-live="polite"></div></div><div class="pc tl" id="pc0"></div><div class="pc tr" id="pc1"></div><div class="pc br" id="pc2"></div><div class="pc bl" id="pc3"></div><div class="tray tl" id="tr0"></div><div class="tray tr" id="tr1"></div><div class="tray br" id="tr2"></div><div class="tray bl" id="tr3"></div><div id="board"></div></section>
 <div id="sheet" hidden><div class="in" id="sheetIn"></div></div>
 <div id="evt" hidden><div class="in" id="evtIn"></div></div>
 <div id="over" hidden><div class="in" id="overIn"></div></div>
@@ -1025,39 +1265,127 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>
 const hzify = s => String(s).replace(/([㐀-鿿\u{20000}-\u{2ffff}]+)/gu,'<span class="hz">$1</span>');
 const SEAT_LOOK = ['scholar','noble','merchant','artisan'];
 function lookOf(p, i){ const d = SOLO.on && SOLO.ep === 1; return p.id === 'B' ? (d ? 'king' : 'buddha') : p.id === 'Y' ? (d ? 'wife' : 'scholar') : SEAT_LOOK[i % 4]; }
+/* [Q-char] 인물 그림: 얼굴 음영·관모·깃/소매 선(襈)·옷 주름. 백제 복식은 단순화한 창작 */
+let qchar_n = 0;
+function qchar_mix(h, t){   // t>0 밝게, t<0 어둡게
+  if(!/^#[0-9a-f]{6}$/i.test(h)) return h;
+  const n = parseInt(h.slice(1), 16), tg = t > 0 ? 255 : 0, a = Math.abs(t);
+  return '#' + [16, 8, 0].map(s => Math.round(((n >> s) & 255) * (1 - a) + tg * a).toString(16).padStart(2, '0')).join('');
+}
 function chibi(p, i){
-  const kind = lookOf(p, i), rk = RANKS[p.rank], silver = p.rank >= 6;
-  const robe = kind === 'buddha' ? '#d9b25a' : kind === 'king' ? '#6b3a8a' : p.c;
-  const hair = `<path d="M-2.6 -12.6 q2.6 -3.4 5.2 0 q-2.6 -1.4 -5.2 0z" fill="#1d1712"/>`;
-  const hats = {
-    scholar:  `<path d="M-2.4 -13.4 h4.8 l-.5 -2.6 h-3.8z" fill="#1d1d1d"/>`,
-    noble:    `<rect x="-2.6" y="-15.4" width="5.2" height="3" rx=".8" fill="#1d1d1d"/><path d="M-3.4 -13 q3.4 1 6.8 0" stroke="#1d1d1d" stroke-width=".7" fill="none"/>`,
-    merchant: `<path d="M-4.4 -12.6 q4.4 -4.2 8.8 0z" fill="#8b6b43"/><rect x="-1.8" y="-15.4" width="3.6" height="2.4" rx=".8" fill="#8b6b43"/>`,
-    artisan:  `<rect x="-2.8" y="-13.6" width="5.6" height="1.3" fill="#c9a35a"/>`,
-    king:     `<rect x="-2.6" y="-16" width="5.2" height="3.2" rx="1" fill="#1d1d1d"/><path d="M-1.8 -15.8 q-1 -2.4 .2 -3.6 q.2 1.6 .8 3.6z M1.8 -15.8 q1 -2.4 -.2 -3.6 q-.2 1.6 -.8 3.6z" fill="#e0b84a"/>`,
-    wife:     `<circle cx="-2.6" cy="-12.6" r="1.6" fill="#1d1712"/><path d="M-4 -13.6 l3 .6" stroke="#c9a25a" stroke-width=".45"/>`,
-    buddha:   `<circle cx="0" cy="-14.4" r="1.4" fill="#3a2a1a"/><circle cx="0" cy="-11.6" r="5.2" fill="none" stroke="#f0d79a" stroke-width=".6" opacity=".8"/>`,
+  const kind = lookOf(p, i), rk = RANKS[p.rank], silver = p.rank >= 6, u = 'qc' + (qchar_n++);
+  const pc = p.c, robe = kind === 'buddha' ? '#d9b25a' : kind === 'king' ? '#6b3a8a' : pc;
+  const trim = { scholar:'#26324a', noble:'#e0c27a', merchant:'#6b4a2e', artisan:'#4a3a2a', king:pc, wife:qchar_mix(pc, -.5), buddha:pc }[kind];
+  const short = kind === 'merchant' || kind === 'artisan', wife = kind === 'wife', bud = kind === 'buddha';
+  const skin = bud ? '#f3d6a4' : '#f2d2ad', skinD = bud ? '#d9ad6c' : '#d9a982';
+  const ln = 'stroke="rgba(0,0,0,.45)" stroke-width=".3"';
+  const defs = `<defs><radialGradient id="${u}k" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fff1dc"/><stop offset=".55" stop-color="${skin}"/><stop offset="1" stop-color="${skinD}"/></radialGradient>
+    <linearGradient id="${u}r" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${qchar_mix(robe, .25)}"/><stop offset=".45" stop-color="${robe}"/><stop offset="1" stop-color="${qchar_mix(robe, -.35)}"/></linearGradient>
+    <radialGradient id="${u}m" cx=".5" cy=".36" r=".72"><stop offset="0" stop-color="#6a5442"/><stop offset=".6" stop-color="#3a2b21"/><stop offset="1" stop-color="${qchar_mix(pc, -.6)}"/></radialGradient>
+    ${bud ? `<radialGradient id="${u}h"><stop offset="0" stop-color="#fff3c8" stop-opacity=".75"/><stop offset=".6" stop-color="#f0d79a" stop-opacity=".3"/><stop offset="1" stop-color="#f0d79a" stop-opacity="0"/></radialGradient>` : ''}</defs>`;
+  const medal = `<g class="qchar_medal"><ellipse cx="0" cy="-9.4" rx="6.9" ry="10.5" fill="url(#${u}m)" stroke="#c9a25a" stroke-width=".45"/><ellipse cx="0" cy="-9.4" rx="6.35" ry="9.95" fill="none" stroke="${pc}" stroke-width=".7"/><ellipse cx="0" cy="-9.4" rx="5.85" ry="9.45" fill="none" stroke="rgba(255,230,170,.25)" stroke-width=".18"/></g>`;
+  const halo = bud ? `<ellipse cx="0" cy="-6.4" rx="5.3" ry="6.2" fill="rgba(240,215,154,.14)"/><circle cx="0" cy="-11.8" r="5" fill="url(#${u}h)" stroke="#f0d79a" stroke-width=".35" opacity=".95"/><circle cx="0" cy="-11.8" r="4.2" fill="none" stroke="rgba(240,215,154,.55)" stroke-width=".2" stroke-dasharray=".5 .45"/>` : '';
+  // 발·바지
+  let low = `<ellipse cx="-1.25" cy="-.35" rx="1.05" ry=".5" fill="#1e1814"/><ellipse cx="1.25" cy="-.35" rx="1.05" ry=".5" fill="#1e1814"/><path d="M-1.9 -.6 q.6 -.25 1.2 0 M.6 -.6 q.6 -.25 1.2 0" stroke="rgba(255,255,255,.22)" stroke-width=".18" fill="none"/>`;
+  if(short) low += `<path d="M-2.45 -4.4 L-2.6 -.7 H-.25 L-.1 -4.4z M.1 -4.4 L.25 -.7 H2.6 L2.45 -4.4z" fill="#d6c9ab" ${ln}/><path d="M-1.4 -4 L-1.5 -1.6 M1.4 -4 L1.5 -1.6" stroke="rgba(90,70,40,.35)" stroke-width=".2"/><rect x="-2.6" y="-1.75" width="2.35" height="1.05" fill="#efe8d6" ${ln}/><rect x=".25" y="-1.75" width="2.35" height="1.05" fill="#efe8d6" ${ln}/>`;
+  if(bud) low = `<g fill="#e9bcaa" stroke="#a8665a" stroke-width=".18">${[-3.2,-1.6,0,1.6,3.2].map(x => `<path d="M${x-1} .4 Q${x} -1.4 ${x+1} .4z"/>`).join('')}</g><ellipse cx="0" cy=".45" rx="4.4" ry=".55" fill="#c9a25a" stroke="#7d6640" stroke-width=".18"/>`;
+  // 뒤에 오는 것(상인 보따리, 머리 뒤 끈)
+  let back = '';
+  if(kind === 'merchant') back += `<path d="M-4.7 -9.4 q1.5 -1.9 3.5 -.6 l-.1 4.1 q-2 .7 -3.7 -.3z" fill="#a8834f" stroke="#5a4428" stroke-width=".25"/><path d="M-3.9 -9.6 l.5 1 l.7 -.9" stroke="#5a4428" stroke-width=".25" fill="none"/>`;
+  // 몸통
+  const hemY = short ? -4.0 : -1.3;
+  let body;
+  if(wife){
+    body = `<path d="M-2.6 -6.2 Q-3.6 -3.0 -4.2 -.4 Q0 .35 4.2 -.4 Q3.6 -3.0 2.6 -6.2z" fill="${qchar_mix(pc, .42)}" ${ln}/>
+      <path d="M-1.9 -5.8 L-2.9 -.2 M-.95 -5.8 L-1.45 0 M0 -5.8 V.1 M.95 -5.8 L1.45 0 M1.9 -5.8 L2.9 -.2" stroke="${qchar_mix(pc, -.25)}" stroke-width=".22" opacity=".7"/>
+      <path d="M-4.25 -.45 Q0 .3 4.25 -.45 L4.1 -1.15 Q0 -.4 -4.1 -1.15z" fill="${trim}"/>
+      <path d="M-2.45 -9.4 Q-2.75 -7.4 -3.0 -5.3 Q0 -4.85 3.0 -5.3 Q2.75 -7.4 2.45 -9.4z" fill="url(#${u}r)" ${ln}/>
+      <path d="M-3.05 -5.3 Q0 -4.85 3.05 -5.3 L2.98 -5.95 Q0 -5.5 -2.98 -5.95z" fill="${trim}"/>`;
+  } else if(bud){
+    body = `<path d="M-2.7 -9.4 Q-3.4 -6 -3.8 -1.5 Q0 -.8 3.8 -1.5 Q3.4 -6 2.7 -9.4z" fill="url(#${u}r)" ${ln}/>
+      <path d="M-3.85 -1.45 Q0 -.75 3.85 -1.45 L3.75 -.5 Q0 .2 -3.75 -.5z" fill="${pc}" ${ln}/>
+      <path d="M-1.55 -8.3 Q0 -7.4 1.55 -8.3 L1.45 -6.6 Q0 -6.0 -1.45 -6.6z" fill="${pc}"/>
+      <path d="M-2 -8.8 Q0 -6.6 2 -8.8 M-2.5 -6.4 Q0 -4.0 2.5 -6.4 M-2.9 -4.2 Q0 -1.8 2.9 -4.2" stroke="${qchar_mix(robe, -.4)}" stroke-width=".25" fill="none"/>`;
+  } else {
+    const hw = short ? 3.2 : 3.7;
+    body = `<path d="M-2.5 -9.4 Q-${short ? 2.9 : 3.1} -6.5 -${hw} ${hemY} Q0 ${hemY + .6} ${hw} ${hemY} Q${short ? 2.9 : 3.1} -6.5 2.5 -9.4z" fill="url(#${u}r)" ${ln}/>
+      <path d="M-${hw + .05} ${hemY + .05} Q0 ${hemY + .65} ${hw + .05} ${hemY + .05} L${hw - .1} ${hemY - .7} Q0 ${hemY - .1} -${hw - .1} ${hemY - .7}z" fill="${trim}"/>
+      <path d="M-1.7 -5.4 Q-2 -${short ? 4.8 : 3.5} -2.3 ${hemY - .5} M-.3 -5.4 L-.45 ${hemY - .1} M2.1 -5.4 Q2.4 -${short ? 4.8 : 3.5} 2.7 ${hemY - .5}" stroke="rgba(0,0,0,.28)" stroke-width=".22" fill="none"/>`;
+  }
+  // 깃(교임)·앞섶 선
+  const collar = bud ? '' : `<path d="M-1 -9.45 L1 -9.45 L.1 -8.3z" fill="#efe6d2"/><path d="M1.25 -9.45 L.15 -8.2" stroke="${trim}" stroke-width=".7"/><path d="M-1.3 -9.45 L1.5 -6.5 Q1.8 -4 ${wife ? '1.7 -5.4' : short ? '1.8 -4.3' : '2.0 -1.6'}" stroke="${trim}" stroke-width=".62" fill="none"/>`;
+  // 관등 띠
+  const bw = bud ? 1.5 : wife ? 2.85 : short ? 2.85 : 3.0, by = bud ? -6.95 : -6.55;
+  const belt = `<rect x="-${bw}" y="${by}" width="${bw * 2}" height="${bud ? .7 : 1.05}" rx=".3" fill="${rk.belt}" stroke="rgba(0,0,0,.45)" stroke-width=".25"/>`
+    + (bud ? '' : `<circle cx="-.9" cy="${by + .52}" r=".45" fill="${rk.belt}" stroke="rgba(0,0,0,.4)" stroke-width=".2"/><path d="M-.95 ${by + .9} L-1.35 ${by + 2.9} M-.7 ${by + .9} L-.45 ${by + 2.6}" stroke="${rk.belt}" stroke-width=".42" stroke-linecap="round"/><path d="M-.95 ${by + .9} L-1.35 ${by + 2.9} M-.7 ${by + .9} L-.45 ${by + 2.6}" stroke="rgba(0,0,0,.3)" stroke-width=".1"/>`);
+  // 소매
+  const slv = (fill, side) => {
+    let s;
+    if(bud) s = `<path d="M-2.4 -9.2 Q-4.2 -8.4 -4.4 -5.6 Q-4.2 -3.2 -2.4 -3.0 Q-1.0 -3.6 -.4 -5.0 Q-1.8 -5.6 -2.0 -8.0z" fill="${fill}" ${ln}/><path d="M-3.6 -7.4 Q-3.4 -5.4 -2.2 -4.0" stroke="rgba(0,0,0,.25)" stroke-width=".22" fill="none"/>`;
+    else if(short || wife){
+      const roll = kind === 'artisan';
+      s = `<path d="M-2.2 -9.3 Q-3.3 -8.9 -3.7 -7 L-3.9 -${roll ? 6.4 : 5.2} L-2.7 -${roll ? 6.2 : 5.0} L-2.6 -7.2z" fill="${fill}" ${ln}/>`
+        + (roll ? `<path d="M-3.85 -6.4 L-2.7 -6.2 L-2.8 -4.9 L-3.7 -5.0z" fill="url(#${u}k)" ${ln}/>` : '')
+        + `<path d="M-3.92 -${roll ? 6.4 : 5.2} L-2.68 -${roll ? 6.2 : 5.0} L-2.68 -${roll ? 6.85 : 5.65} L-3.85 -${roll ? 7.05 : 5.85}z" fill="${trim}"/>`
+        + `<circle cx="-3.3" cy="-4.55" r=".55" fill="url(#${u}k)" ${ln}/>`;
+    } else s = `<path d="M-2.2 -9.3 Q-3.6 -9 -4.3 -7.2 Q-4.9 -5.4 -4.6 -4.3 L-2.7 -4.0 Q-2.9 -6 -2.3 -7.6z" fill="${fill}" ${ln}/><path d="M-3.7 -7.6 Q-3.9 -6 -3.6 -4.6" stroke="rgba(0,0,0,.25)" stroke-width=".22" fill="none"/><path d="M-4.62 -4.3 L-2.72 -4.0 L-2.75 -4.75 L-4.68 -5.05z" fill="${trim}"/><circle cx="-3.6" cy="-3.7" r=".6" fill="url(#${u}k)" ${ln}/>`;
+    return side > 0 ? `<g transform="scale(-1 1)">${s}</g>` : s;
   };
-  const flower = silver && kind !== 'buddha' && kind !== 'king' ? `<g fill="#e8edf3" stroke="#8a96a3" stroke-width=".25"><circle cx="0" cy="-16.6" r=".9"/><circle cx="-1.1" cy="-16" r=".7"/><circle cx="1.1" cy="-16" r=".7"/></g>` : '';
-  return `<svg class="chibi" viewBox="-7 -20 14 21.6" role="img" aria-label="${esc(p.nm)} · ${rk.n}">
-    <ellipse cx="0" cy="0" rx="3.4" ry="1.3" fill="rgba(0,0,0,.35)"/>
-    <rect x="-1.9" y="-3" width="1.4" height="3" fill="#3a2e24"/><rect x=".5" y="-3" width="1.4" height="3" fill="#3a2e24"/>
-    <path d="M-3 -3 L-2.4 -9.5 H2.4 L3 -3z" fill="${robe}" stroke="rgba(0,0,0,.4)" stroke-width=".4"/>
-    <rect x="-2.75" y="-6.3" width="5.5" height="1.2" fill="${rk.belt}" stroke="rgba(0,0,0,.35)" stroke-width=".25"/>
-    <circle cx="0" cy="-11.6" r="2.6" fill="#f0cfa6" stroke="rgba(0,0,0,.3)" stroke-width=".4"/>
-    ${kind === 'buddha' ? `<path d="M-1.4 -11.6 q.6 .5 1.2 0 M.4 -11.6 q.6 .5 1.2 0" stroke="#2a2018" stroke-width=".35" fill="none"/><circle cx="0" cy="-12.8" r=".3" fill="#c0392b"/>`
-      : `<rect x="-1.2" y="-12" width=".6" height=".8" fill="#2a2018"/><rect x=".6" y="-12" width=".6" height=".8" fill="#2a2018"/>`}
-    ${kind === 'buddha' ? '' : hair}${hats[kind]}${flower}</svg>`;
+  // 손에 든 것 (오른손 쪽 = x+)
+  const prop = {
+    scholar: `<g transform="rotate(-18 3.6 -4)"><rect x="3.05" y="-6.6" width="1.1" height="3.7" rx=".35" fill="#d8c48e" stroke="#7a6436" stroke-width=".2"/><path d="M3.05 -5.7 h1.1 M3.05 -4.7 h1.1 M3.05 -3.7 h1.1" stroke="#7a6436" stroke-width=".15"/></g>`,
+    noble: `<rect x="3.25" y="-7.8" width=".75" height="4.3" rx=".3" fill="#efe6cf" stroke="#8a7a5a" stroke-width=".18" transform="rotate(-10 3.6 -4)"/>`,
+    merchant: `<path d="M3.3 -4.1 V-1.0" stroke="#6b4c1c" stroke-width=".18"/><g fill="#c49a45" stroke="#6b4c1c" stroke-width=".15">${[-3.4,-2.65,-1.9,-1.15].map(y => `<circle cx="3.3" cy="${y}" r=".4"/>`).join('')}</g><path d="M-2.2 -9.3 L2.0 -5.6" stroke="#6b4a2e" stroke-width=".4"/>`,
+    artisan: `<path d="M3.3 -4.7 L4.5 -2.0" stroke="#7a5230" stroke-width=".45" stroke-linecap="round"/><rect x="3.8" y="-2.6" width="1.8" height=".95" rx=".15" transform="rotate(-24 4.7 -2.1)" fill="#7a8088" stroke="#3a3e44" stroke-width=".2"/>`,
+    king: `<path d="M-2.4 -5.0 L-3.3 -1.7" stroke="#2e2219" stroke-width=".55" stroke-linecap="round"/><circle cx="-2.25" cy="-5.45" r=".48" fill="none" stroke="#e0b84a" stroke-width=".28"/>`,
+    wife: '', buddha: '',
+  }[kind];
+  const apron = kind === 'artisan' ? `<path d="M-1.9 -6.0 L-2.1 -3.5 Q0 -3.1 2.1 -3.5 L1.9 -6.0z" fill="#7b5a3a" ${ln}/><path d="M-1.6 -5.6 L-1.75 -3.8 Q0 -3.45 1.75 -3.8 L1.6 -5.6" stroke="#c9a873" stroke-width=".15" stroke-dasharray=".35 .3" fill="none"/>` : '';
+  const hands = bud ? `<ellipse cx="0" cy="-5.0" rx="1.1" ry=".55" fill="url(#${u}k)" ${ln}/>` : '';
+  // 머리
+  const top = { scholar:-16.5, noble:-18.0, merchant:-16.2, artisan:-16.2, wife:-16.4 }[kind];
+  let hb = '';   // 얼굴 뒤
+  if(kind === 'scholar') hb = `<path d="M2.4 -13.4 q1.6 .6 1.9 3.2 M2.2 -13.2 q1 1.2 .9 3.4" stroke="#1f1e24" stroke-width=".45" stroke-linecap="round" fill="none"/>`;
+  if(kind === 'artisan') hb = `<circle cx="0" cy="-15.2" r="1" fill="#1a130e"/><path d="M-2.6 -13.3 q-1.3 .2 -2.0 1.4 M-2.6 -13.1 q-.9 .7 -1.2 1.9" stroke="#e8dfc8" stroke-width=".45" stroke-linecap="round" fill="none"/>`;
+  if(wife) hb = `<path d="M-2.7 -12.4 Q-3.3 -10.2 -2.7 -8.9 L-2.2 -9.3 Q-2.5 -10.6 -2.2 -12z M2.7 -12.4 Q3.3 -10.2 2.7 -8.9 L2.2 -9.3 Q2.5 -10.6 2.2 -12z" fill="#241a14"/>`;
+  const ear = bud ? `<ellipse cx="-2.65" cy="-11.1" rx=".55" ry="1.3" fill="${skinD}"/><ellipse cx="2.65" cy="-11.1" rx=".55" ry="1.3" fill="${skinD}"/>`
+    : `<ellipse cx="-2.7" cy="-11.6" rx=".5" ry=".7" fill="${skinD}"/><ellipse cx="2.7" cy="-11.6" rx=".5" ry=".7" fill="${skinD}"/>`;
+  const neck = `<rect x="-.7" y="-9.95" width="1.4" height=".9" fill="${skinD}"/>`;
+  const face = `<circle cx="0" cy="-11.8" r="2.75" fill="url(#${u}k)" stroke="rgba(80,40,15,.45)" stroke-width=".3"/>`;
+  const feat = bud
+    ? `<path d="M-1.45 -11.6 q.55 .45 1.1 0 M.35 -11.6 q.55 .45 1.1 0" stroke="#2a2018" stroke-width=".3" fill="none"/><path d="M-1.5 -12.5 q.6 -.35 1.2 0 M.3 -12.5 q.6 -.35 1.2 0" stroke="#3a2a1a" stroke-width=".2" fill="none"/><circle cx="0" cy="-12.9" r=".32" fill="#f4efe2" stroke="#b88a5a" stroke-width=".1"/><path d="M-.45 -10.45 Q0 -10.15 .45 -10.45" stroke="#9a5a3a" stroke-width=".2" fill="none"/>`
+    : `<ellipse cx="-1" cy="-11.6" rx=".34" ry=".46" fill="#241a12"/><ellipse cx="1" cy="-11.6" rx=".34" ry=".46" fill="#241a12"/><circle cx="-.88" cy="-11.76" r=".12" fill="#fff"/><circle cx="1.12" cy="-11.76" r=".12" fill="#fff"/>`
+      + `<path d="M-1.5 -12.45 q.5 -.3 1 -.1 M.5 -12.55 q.5 -.2 1 .1" stroke="#2a1d14" stroke-width=".22" fill="none"/>`
+      + `<circle cx="-1.65" cy="-10.85" r=".45" fill="#e8806e" opacity=".32"/><circle cx="1.65" cy="-10.85" r=".45" fill="#e8806e" opacity=".32"/>`
+      + (kind === 'king' ? `<path d="M-.9 -10.55 Q-.45 -10.2 0 -10.5 Q.45 -10.2 .9 -10.55" stroke="#1d1712" stroke-width=".28" fill="none"/><path d="M-.5 -9.95 Q0 -9.2 .5 -9.95z" fill="#1d1712"/>`
+        : `<path d="M-.38 -10.45 Q0 -10.15 .38 -10.45" stroke="#9a5040" stroke-width=".2" fill="none"/>`)
+      + (wife ? `<circle cx="-2.7" cy="-10.75" r=".3" fill="#e0b84a"/><circle cx="2.7" cy="-10.75" r=".3" fill="#e0b84a"/>` : '');
+  const hairF = bud ? '' : `<path d="M-2.8 -11.7 Q-3 -15 0 -15 Q3 -15 2.8 -11.7 Q2.5 -13.2 1.2 -13.5 Q.2 -12.8 -1.4 -13.3 Q-2.5 -13 -2.8 -11.7z" fill="#1a130e"/><path d="M-1.6 -14.3 Q0 -14.8 1.4 -14.4" stroke="rgba(255,255,255,.18)" stroke-width=".3" fill="none"/>`;
+  const hats = {
+    scholar: `<path d="M-2.75 -13.0 Q-3.0 -16.4 0 -16.5 Q3.0 -16.4 2.75 -13.0 Q0 -13.7 -2.75 -13.0z" fill="#1f1e24"/><path d="M0 -16.3 V-13.7" stroke="rgba(255,255,255,.14)" stroke-width=".25"/><path d="M-2.8 -13.0 Q0 -13.75 2.8 -13.0 L2.72 -13.6 Q0 -14.3 -2.72 -13.6z" fill="#34323b"/>`,
+    noble: `<path d="M-2.5 -13.0 L-2.0 -17.2 Q0 -18.0 2.0 -17.2 L2.5 -13.0 Q0 -13.6 -2.5 -13.0z" fill="#17171b"/><path d="M-1.6 -16.8 L1.8 -13.6 M-2.1 -15.2 L.2 -13.3 M-.2 -17.5 L2.2 -15.0" stroke="rgba(255,255,255,.13)" stroke-width=".2"/><path d="M-2.55 -13.0 Q0 -13.6 2.55 -13.0 L2.45 -13.7 Q0 -14.3 -2.45 -13.7z" fill="#3a3530"/><path d="M-2.5 -13.0 Q-2.6 -10.4 -1.0 -9.6 M2.5 -13.0 Q2.6 -10.4 1.0 -9.6" stroke="#17171b" stroke-width=".25" fill="none"/>`,
+    merchant: `<ellipse cx="0" cy="-13.4" rx="4.7" ry="1.0" fill="#8b6b43" stroke="#5a4428" stroke-width=".25"/><path d="M-3.6 -13.0 L-1.8 -13.6 M3.6 -13.0 L1.8 -13.6 M0 -12.5 V-13.3 M-2 -12.6 L-1 -13.4 M2 -12.6 L1 -13.4" stroke="rgba(60,40,20,.5)" stroke-width=".18"/><path d="M-2.0 -13.5 Q-2.1 -16.0 0 -16.2 Q2.1 -16.0 2.0 -13.5z" fill="#9a7a4c" stroke="#5a4428" stroke-width=".22"/><path d="M-2.05 -13.6 Q0 -14.1 2.05 -13.6 L2.0 -14.2 Q0 -14.7 -2.0 -14.2z" fill="#5a4428"/><path d="M-2 -13 Q-1.6 -10 -.6 -9.6" stroke="#5a4428" stroke-width=".18" fill="none"/>`,
+    artisan: `<path d="M-2.85 -12.9 Q0 -13.9 2.85 -12.9 L2.8 -13.6 Q0 -14.6 -2.8 -13.6z" fill="#e8dfc8" stroke="rgba(0,0,0,.3)" stroke-width=".2"/>`,
+    wife: `<path d="M-3.0 -13.2 Q0 -16.3 3.0 -13.2 Q3.2 -14.6 2.2 -15.4 Q0 -16.6 -2.2 -15.4 Q-3.2 -14.6 -3.0 -13.2z" fill="#241a14"/><path d="M-2.4 -14.6 Q0 -16.0 2.4 -14.6 M-2.8 -13.8 Q0 -15.4 2.8 -13.8" stroke="rgba(255,255,255,.14)" stroke-width=".2" fill="none"/><path d="M-3.4 -14.3 L-1.5 -15.1" stroke="#d4b25a" stroke-width=".35" stroke-linecap="round"/><circle cx="-3.4" cy="-14.3" r=".3" fill="#e0b84a"/>`,
+    king: `<path d="M-1.6 -16.6 Q-2.8 -18.2 -2.0 -19.6 Q-1.6 -18.6 -1.1 -18.9 Q-1.4 -18 -.9 -16.8z M1.6 -16.6 Q2.8 -18.2 2.0 -19.6 Q1.6 -18.6 1.1 -18.9 Q1.4 -18 .9 -16.8z M-.35 -17.3 Q0 -18.9 .35 -17.3z" fill="#e0b84a" stroke="#9a7420" stroke-width=".15"/><path d="M-2.6 -13.0 L-2.1 -17.0 Q0 -17.8 2.1 -17.0 L2.6 -13.0 Q0 -13.6 -2.6 -13.0z" fill="#17171b"/><path d="M-1.7 -16.6 L1.8 -13.6 M-2.2 -15.0 L.2 -13.3" stroke="rgba(255,255,255,.12)" stroke-width=".2"/><path d="M-2.65 -13.0 Q0 -13.6 2.65 -13.0 L2.55 -13.75 Q0 -14.35 -2.55 -13.75z" fill="#e0b84a"/><g fill="#fff2c0"><circle cx="-1.95" cy="-18.3" r=".18"/><circle cx="1.95" cy="-18.3" r=".18"/><circle cx="0" cy="-14.0" r=".2"/></g>`,
+    buddha: `<path d="M-2.75 -12.3 Q-2.9 -15.0 0 -15.1 Q2.9 -15.0 2.75 -12.3 Q0 -13.4 -2.75 -12.3z" fill="#2b2f44"/><ellipse cx="0" cy="-15.3" rx="1.3" ry="1.0" fill="#2b2f44"/><g fill="rgba(255,255,255,.2)">${[[-1.8,-13.4],[-.9,-13.9],[0,-14.1],[.9,-13.9],[1.8,-13.4],[-1.3,-14.5],[.0,-14.7],[1.3,-14.5],[-.5,-15.5],[.5,-15.5],[0,-16]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r=".22"/>`).join('')}</g>`,
+  };
+  // 은화관식(6품 이상): 가운데 줄기와 좌우 꽃봉오리
+  const fy = top ?? -16;
+  const flower = silver && !bud && kind !== 'king' ? `<g fill="#e8edf3" stroke="#8a96a3" stroke-width=".22"><path d="M0 ${fy + .4} V${fy - 2.2} M0 ${fy - .6} Q-.9 ${fy - 1} -1.3 ${fy - 1.7} M0 ${fy - .6} Q.9 ${fy - 1} 1.3 ${fy - 1.7}" fill="none" stroke-width=".3" stroke="#c9ced6"/><ellipse cx="0" cy="${fy - 2.4}" rx=".55" ry=".75"/><circle cx="-1.4" cy="${fy - 1.9}" r=".5"/><circle cx="1.4" cy="${fy - 1.9}" r=".5"/></g>` : '';
+  return `<svg class="chibi qchar_${kind}" viewBox="-7 -20 14 21.6" role="img" aria-label="${esc(p.nm)} · ${rk.n}">${defs}${medal}${halo}
+    <ellipse cx="0" cy="0" rx="3.4" ry="1.3" fill="rgba(0,0,0,.35)"/>${back}${low}${body}${collar}${apron}${belt}${slv(bud ? qchar_mix(robe, .12) : qchar_mix(robe, .1), -1)}${slv(qchar_mix(robe, -.18), 1)}${prop}${hands}
+    ${hb}${neck}${ear}${face}${feat}${hairF}${hats[kind]}${flower}</svg>`;
 }
 
 function building(k, col){
   const kind = GROUPS[CELLS[k].g].kind, flag = `<path d="M17 4 v12" stroke="#2b2118" stroke-width="1"/><path d="M17 4 h7 l-2 2.5 l2 2.5 h-7z" fill="${col}"/>`;
   const art = {
-    palace: `<rect x="6" y="20" width="22" height="9" fill="#d9ccae"/><g fill="#9c3b2e">${[8,13,18,23].map(x=>`<rect x="${x}" y="20" width="1.6" height="9"/>`).join('')}</g><path d="M2 21 Q17 13 32 21 L28 18 Q17 11 6 18Z" fill="#3d434c"/><path d="M8 14 Q17 8 26 14 L23 12 Q17 7 11 12Z" fill="#3d434c"/><rect x="4" y="29" width="26" height="2.5" fill="#8a8273"/>`,
-    castle: `<path d="M1 31 L1 19 h4 v-2 h3 v2 h4 v-2 h3 v2 h4 v-2 h3 v2 h4 v-2 h3 v2 h3 V31Z" fill="#8f8a7c" stroke="#4a463e" stroke-width=".6"/><path d="M13 31 v-6 a4 4 0 0 1 8 0 v6z" fill="#2b241d"/><path d="M10 15 Q17 10 24 15 L22 13 Q17 9 12 13Z" fill="#3d434c"/><rect x="12" y="15" width="10" height="4" fill="#d9ccae"/>`,
-    temple: `<g fill="#3d434c">${[0,1,2,3,4].map(i=>`<path d="M${9+i*1.3} ${29-i*4.6} h${16-i*2.6} l-2 -1.6 h${-(12-i*2.6)}z"/>`).join('')}</g><g fill="#c9b893">${[0,1,2,3,4].map(i=>`<rect x="${13.5+i*.8}" y="${25.5-i*4.6}" width="${7-i*1.6}" height="2.2"/>`).join('')}</g><path d="M17 6 v-5" stroke="#c9a25a" stroke-width="1.2"/><rect x="8" y="29" width="18" height="2.5" fill="#8a8273"/>`,
-    port: `<path d="M2 26 Q17 33 32 26 L29 30 Q17 34 5 30Z" fill="#6b4a2e"/><path d="M16 26 V9 L27 23Z" fill="#efe6d2" stroke="#8a7a60" stroke-width=".5"/><path d="M0 31 Q8 29 16 31 T32 31" stroke="#5f9a9a" stroke-width="1.4" fill="none"/>`,
-    special: `<path d="M3 31 L7 18 L13 14 L21 16 L28 22 L31 31Z" fill="#7d776c" stroke="#4a463e" stroke-width=".6"/><circle cx="17" cy="24" r="3" fill="none" stroke="#c0533f" stroke-width="1.2"/><path d="M15.6 24 h2.8 M17 22.6 v2.8" stroke="#c0533f" stroke-width=".8"/>`,
+    palace: `<ellipse cx="17" cy="31.4" rx="15.5" ry="2" fill="rgba(0,0,0,.35)"/><rect x="6" y="20" width="22" height="9" fill="#d9ccae"/><rect x="15" y="22.5" width="4" height="6.5" fill="#6a2a20"/><g fill="#9c3b2e">${[8,13,18,23].map(x=>`<rect x="${x}" y="20" width="1.6" height="9"/>`).join('')}</g><path d="M2 21 Q17 13 32 21 L28 18 Q17 11 6 18Z" fill="#3d434c"/><path d="M8 14 Q17 8 26 14 L23 12 Q17 7 11 12Z" fill="#3d434c"/><path d="M6 18 Q17 11.4 28 18" stroke="#6a717c" stroke-width=".6" fill="none"/><path d="M2 21 l-1 -3.2 l2.8 1.6z M32 21 l1 -3.2 l-2.8 1.6z M8 14 l-.6 -2.4 l2 1.2z M26 14 l.6 -2.4 l-2 1.2z" fill="#c9a25a"/><rect x="4" y="29" width="26" height="2.5" fill="#8a8273"/><rect x="2.5" y="31" width="29" height="1" fill="#6a6356"/>`,
+    castle: `<ellipse cx="17" cy="31.6" rx="16.5" ry="1.8" fill="rgba(0,0,0,.35)"/><path d="M1 31 L1 19 h4 v-2 h3 v2 h4 v-2 h3 v2 h4 v-2 h3 v2 h4 v-2 h3 v2 h3 V31Z" fill="#8f8a7c" stroke="#4a463e" stroke-width=".6"/><path d="M13 31 v-6 a4 4 0 0 1 8 0 v6z" fill="#2b241d"/><path d="M10 15 Q17 10 24 15 L22 13 Q17 9 12 13Z" fill="#3d434c"/><rect x="12" y="15" width="10" height="4" fill="#d9ccae"/><path d="M1 24 H33 M1 27.5 H33" stroke="#6f6a5e" stroke-width=".4"/><path d="M13 25 a4 4 0 0 1 8 0" stroke="#c9b893" stroke-width=".7" fill="none"/>`,
+    temple: `<ellipse cx="17" cy="31.4" rx="11" ry="1.8" fill="rgba(0,0,0,.35)"/><g fill="#3d434c">${[0,1,2,3,4].map(i=>`<path d="M${9+i*1.3} ${29-i*4.6} h${16-i*2.6} l-2 -1.6 h${-(12-i*2.6)}z"/>`).join('')}</g><g fill="#c9b893">${[0,1,2,3,4].map(i=>`<rect x="${13.5+i*.8}" y="${25.5-i*4.6}" width="${7-i*1.6}" height="2.2"/>`).join('')}</g><path d="M17 6 v-5" stroke="#c9a25a" stroke-width="1.2"/><path d="M15.4 3.6 h3.2 M15.8 2.2 h2.4" stroke="#e0c27a" stroke-width=".7"/><rect x="8" y="29" width="18" height="2.5" fill="#8a8273"/>`,
+    port: `<ellipse cx="17" cy="31.8" rx="15" ry="1.6" fill="rgba(0,0,0,.3)"/><path d="M2 26 Q17 33 32 26 L29 30 Q17 34 5 30Z" fill="#6b4a2e"/><path d="M16 26 V9 L27 23Z" fill="#efe6d2" stroke="#8a7a60" stroke-width=".5"/><path d="M0 31 Q8 29 16 31 T32 31" stroke="#5f9a9a" stroke-width="1.4" fill="none"/><path d="M4 33.2 Q10 32 16 33.2 T28 33.2" stroke="#9ad0cc" stroke-width=".6" fill="none" opacity=".7"/><path d="M16 17 L22.5 17" stroke="#8a7a60" stroke-width=".5"/><path d="M16 9 l-.2 -2.6 l3 1.2z" fill="#b8473a"/>`,
+    special: `<ellipse cx="17" cy="31.6" rx="15" ry="1.8" fill="rgba(0,0,0,.35)"/><path d="M3 31 L7 18 L13 14 L21 16 L28 22 L31 31Z" fill="#7d776c" stroke="#4a463e" stroke-width=".6"/><circle cx="17" cy="24" r="3" fill="none" stroke="#c0533f" stroke-width="1.2"/><path d="M15.6 24 h2.8 M17 22.6 v2.8" stroke="#c0533f" stroke-width=".8"/><path d="M7 18 L13 14 L21 16" stroke="#a49c8e" stroke-width=".7" fill="none"/><path d="M9 26 l3 -4 M24 27 l2 -3" stroke="#5a554c" stroke-width=".5"/>`,
   }[kind];
   const tp = G.tmp[k] ? `<g transform="translate(-6 6) scale(.55)">${[0,1,2].map(i=>`<path d="M${9+i*1.6} ${29-i*5} h${14-i*3.2} l-2 -1.6 h${-(10-i*3.2)}z" fill="#5a3f6e"/>`).join('')}</g>` : '';
   const lv = G.lv[k] ? `<g fill="#f0c75a" stroke="#5a3a10" stroke-width=".4">${Array.from({length:G.lv[k]},(_,i)=>`<circle cx="${13+i*8}" cy="27.5" r="2.1"/>`).join('')}</g>` : '';
@@ -1104,6 +1432,10 @@ const MODEL3 = {
     { b:[.14,.12,0,.72,.42,.05], c:['#9b8f7c','#6f6556','#5a5246'] },
     { b:[.24,.18,.05,.52,.28,.2], c:['#7a2a22','linear-gradient(90deg,#8e3328 0 12%,#c9b48c 12% 30%,#8e3328 30% 70%,#c9b48c 70% 88%,#8e3328 88%)','#6a241d'] },
     { roof:[.16,.13,.25,.68,.38,.15], c:['linear-gradient(#4a4440,#2a2624)','#3a3532','#5e2a22'] },
+    { b:[.15,.305,.395,.7,.03,.025], c:['#5a524c','#3a3532','#2a2624'] },
+    { b:[.12,.295,.39,.04,.05,.05], c:['#c9a25a','#a8823e','#8a6a30'] },
+    { b:[.84,.295,.39,.04,.05,.05], c:['#c9a25a','#a8823e','#8a6a30'] },
+    { b:[.4,.54,0,.2,.06,.03], c:['#a89c88','#7a6f60','#5a5246'] },
     { b:[.2,.66,0,.04,.04,.3], c:['#b8473a','#a63d31','#8a3328'] },
     { b:[.76,.66,0,.04,.04,.3], c:['#b8473a','#a63d31','#8a3328'] },
     { b:[.16,.66,.3,.68,.04,.04], c:['#c9574a','#b8473a','#8a3328'] },
@@ -1116,6 +1448,8 @@ const MODEL3 = {
     { b:[.6,.4,.11,.03,.03,.38], c:['#4a3220','#3a2618','#2e1e13'] },
     { plane:[.27,.42,.2,.28,.38], c:'linear-gradient(#f4ecda,#d9ccae)' },
     { plane:[.5,.42,.18,.22,.28], c:'linear-gradient(#efe6d2,#cdbf9f)' },
+    { b:[.82,.36,.04,.05,.12,.12], c:['#5e4029','#4a3220','#3a2618'] },
+    { plane:[.43,.41,.6,.1,.06], c:'#b8473a' },
   ]),
 };
 const CORNER_ART = {
@@ -1126,7 +1460,7 @@ function buildBoard(){
   const b = $('board'); b.innerHTML = '';
   CELLS.forEach((c,i) => {
     const d = document.createElement('div'), [r,col] = gridPos(i);
-    d.className = 'cell' + (['start','away','rite','song'].includes(c.t) ? ' corner' : '') + (['card','gibok'].includes(c.t) ? ' cardc' : '');
+    d.className = 'cell' + (['start','away','rite','song'].includes(c.t) ? ' corner' : '') + (['card','gibok'].includes(c.t) ? ' cardc' : '') + (c.g ? ' qg' + c.g : '') + (c.gate ? ' qgate' : '');
     d.style.gridRow = r; d.style.gridColumn = col; d.id = 'c'+i; d.tabIndex = 0;
     d.innerHTML = (c.g ? `<div class="band" style="background:${GROUPS[c.g].color}"></div>` : '') +
       (MODEL3[c.t] ? MODEL3[c.t] + (c.t === 'away' ? '<div class="water"></div>' : '') : CORNER_ART[c.t] ? `<div class="cimg">${CORNER_ART[c.t]}</div>` : '') + `<div class="lab"><div class="nm">${hzify(c.sn || c.n)}</div>` + (c.p ? `<div class="pr">${c.p}${c.gate?' · 관문':''}</div>` : '') + `</div><div class="bld"></div>`;
@@ -1169,16 +1503,32 @@ const S3 = (() => {
     return im;
   }
   let imgP = null, imgO = null;
+  // [Q-ui] 막대 면: 흰 면은 대나무 속살(가는 섬유 + 마디 둘), 검은 면은 옻칠(광택 줄 + 가는 금선)
+  function qui_stickFace(g, white, k){
+    const TW = 48, TH = 280; let sd = 97 + k * 31; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const gr = g.createLinearGradient(0, 0, TW, 0);
+    if(white){ gr.addColorStop(0, '#a8956c'); gr.addColorStop(.18, '#dccfae'); gr.addColorStop(.5, '#f7efda'); gr.addColorStop(.82, '#dccfae'); gr.addColorStop(1, '#a8956c'); }
+    else { gr.addColorStop(0, '#070505'); gr.addColorStop(.25, '#1e1714'); gr.addColorStop(.5, '#2e2520'); gr.addColorStop(.75, '#1e1714'); gr.addColorStop(1, '#070505'); }
+    g.fillStyle = gr; g.fillRect(0, 0, TW, TH);
+    for(let i = 0; i < 14; i++){ const x = 3 + r() * 42, a = white ? .08 + r() * .14 : .04 + r() * .06;
+      g.strokeStyle = white ? `rgba(110,80,40,${a})` : `rgba(224,194,122,${a})`; g.lineWidth = .6 + r() * .8;
+      g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (r() - .5) * 4, TH * .33, x + (r() - .5) * 4, TH * .66, x + (r() - .5) * 3, TH); g.stroke(); }
+    if(white){
+      [TH * .3, TH * .74].forEach(y => { y += (r() - .5) * 10; const ng = g.createLinearGradient(0, y - 5, 0, y + 5);
+        ng.addColorStop(0, 'rgba(120,90,50,0)'); ng.addColorStop(.45, 'rgba(120,90,50,.35)'); ng.addColorStop(.55, 'rgba(255,250,235,.5)'); ng.addColorStop(1, 'rgba(120,90,50,0)');
+        g.fillStyle = ng; g.fillRect(0, y - 5, TW, 10); });
+    } else {
+      const hg = g.createLinearGradient(0, 0, TW, 0); hg.addColorStop(0, 'rgba(255,240,210,0)'); hg.addColorStop(.34, 'rgba(255,240,210,0)'); hg.addColorStop(.42, 'rgba(255,240,210,.17)'); hg.addColorStop(.5, 'rgba(255,240,210,0)');
+      g.fillStyle = hg; g.fillRect(0, 0, TW, TH);
+      g.strokeStyle = 'rgba(201,162,90,.32)'; g.lineWidth = 1.2; g.strokeRect(2.5, 2.5, TW - 5, TH - 5);
+    }
+  }
   function buildTex(){
     for(let k = 0; k < 5; k++){
       const mk = (white) => {
         const c = document.createElement('canvas'); c.width = 48; c.height = 280;
-        const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 48, 0);
-        if(white){ gr.addColorStop(0, '#bfb091'); gr.addColorStop(.5, '#f6eedc'); gr.addColorStop(1, '#bfb091'); }
-        else { gr.addColorStop(0, '#0d0a09'); gr.addColorStop(.5, '#3d322b'); gr.addColorStop(1, '#0d0a09'); }
-        g.fillStyle = gr; g.fillRect(0, 0, 48, 280);
-        g.strokeStyle = white ? 'rgba(120,90,50,.25)' : 'rgba(224,194,122,.12)'; g.lineWidth = 1;   // 나뭇결
-        for(let i = 0; i < 5; i++){ g.beginPath(); const x = 8 + i * 8 + (k * 3 % 5); g.moveTo(x, 4); g.bezierCurveTo(x + 3, 90, x - 3, 190, x + 1, 276); g.stroke(); }
+        const g = c.getContext('2d');
+        qui_stickFace(g, white, k);
         const im = k < 2 ? (white ? imgP : imgO) : null;
         if(im && im.complete && im.naturalWidth) g.drawImage(im, 0, 120, 48, 48);
         g.fillStyle = white ? '#5a3a20' : '#e0c27a'; g.font = '700 22px serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
@@ -1282,6 +1632,27 @@ const S3 = (() => {
     ctx.setTransform(a, b, c, d, e, f); ctx.drawImage(img, 0, 0); ctx.restore();
   }
 
+  // [Q-ui] 날아가는 궤적, 바닥에 닿을 때 먼지, 면 광택
+  const QUI_HALF = norm(LIGHT.map((v, i) => v + norm(sub(EYE, TGT))[i]));
+  function qui_fx(s, t, pose, polys){
+    if(t < .5){ const pts = []; for(let i = 0; i <= 6; i++){ const p = poseAt(s, Math.max(0, t - i * .035)).p; pts.push(proj([p[0], Math.max(p[1], .02), p[2]])); }
+      polys.push({ z: 1e9 - 2, trail: true, pts, a: .24 * (1 - t / .5) }); }
+    [[.42, 1], [.62, .55], [.74, .3]].forEach(([ti, st]) => {
+      const u = (t - ti) / .2; if(u < 0 || u > 1) return;
+      const c = pose.p, ends = [-1, 1].map(e => rot([0, 0, e * LEN * .45], pose.yaw, 0, 0));
+      polys.push({ z: 1e9 - 1, dust: true, k: s.k, u, st, at: ends.map(d => [c[0] + d[0], c[2] + d[2]]) });
+    });
+  }
+  function qui_draw(P){
+    if(P.trail){ ctx.lineCap = 'round';
+      for(let i = 0; i < P.pts.length - 1; i++){ ctx.beginPath(); ctx.moveTo(P.pts[i][0], P.pts[i][1]); ctx.lineTo(P.pts[i + 1][0], P.pts[i + 1][1]);
+        ctx.strokeStyle = `rgba(255,236,190,${P.a * (1 - i / 6)})`; ctx.lineWidth = Math.max(1, W / 240) * (1 - i / 7); ctx.stroke(); }
+      return; }
+    const sz = W / 220 * (1 + P.u * 2) * (.6 + P.st * .4), al = (1 - P.u) * .38 * P.st;
+    P.at.forEach(([x, z], e) => { for(let j = 0; j < 4; j++){ const an = j * 1.7 + P.k + e * 2.3, rr = .02 + P.u * .09 * P.st;
+      const q = proj([x + Math.cos(an) * rr, .005, z + Math.sin(an) * rr * .6]);
+      ctx.beginPath(); ctx.arc(q[0], q[1], sz * (.7 + (j % 2) * .5), 0, Math.PI * 2); ctx.fillStyle = `rgba(205,175,130,${al})`; ctx.fill(); } });
+  }
   function draw(){
     if(!ctx) return;
     // 상자 크기가 바뀌었으면(버튼이 사라지거나 생길 때) 다시 맞춘 뒤 그린다. 같은 값(소수점 크기)으로 비교하고 한 번만
@@ -1295,6 +1666,8 @@ const S3 = (() => {
     const mat = [[-.85, 0, -.6], [.85, 0, -.6], [.85, 0, .7], [-.85, 0, .7]].map(proj);
     ctx.beginPath(); mat.forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1])); ctx.closePath();
     ctx.fillStyle = 'rgba(120,80,40,.16)'; ctx.fill(); ctx.strokeStyle = 'rgba(200,160,90,.25)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = 'rgba(200,160,90,.07)';
+    for(let i = 1; i < 10; i++){ const zz = -.6 + i * .13, a1 = proj([-.85, 0, zz]), a2 = proj([.85, 0, zz]); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke(); }
     const polys = [];
     sticks.forEach(s => {
       const pose = poseAt(s, t), wc = worldCorners(pose), pc = wc.map(proj);
@@ -1302,28 +1675,34 @@ const S3 = (() => {
       const h = Math.min(...wc.map(c => c[1])), a = Math.max(0, .38 - h * .25);
       if(a > 0){
         const sh = [0, 1, 3, 2].map(i => { const c = wc[[ci(-1, -1, -1), ci(-1, -1, 1), ci(1, -1, -1), ci(1, -1, 1)][i]]; return proj([c[0] + h * .25, .001, c[2] - h * .15]); });
-        polys.push({ z: 1e9, shadow: true, pts: sh, a });
+        polys.push({ z: 1e9, shadow: true, pts: sh, a, h });
       }
+      if(plan && plan.anim && t < 1) qui_fx(s, t, pose, polys);
       FACES.forEach(fc => {
         const n = rot(fc.n, pose.yaw, pose.pitch, pose.roll), q = fc.v.map(i => pc[i]);
         const area = (q[1][0] - q[0][0]) * (q[2][1] - q[0][1]) - (q[2][0] - q[0][0]) * (q[1][1] - q[0][1]);
         if(area <= 0) return;   // 뒷면
         const lum = .42 + .58 * Math.max(0, dot(n, LIGHT));
-        polys.push({ z: fc.v.reduce((m, i) => m + pc[i][2], 0) / 4, pts: q, kind: fc.kind, k: s.k, lum });
+        polys.push({ z: fc.v.reduce((m, i) => m + pc[i][2], 0) / 4, pts: q, kind: fc.kind, k: s.k, lum, spec: Math.pow(Math.max(0, dot(n, QUI_HALF)), 24) });
       });
     });
     polys.sort((p, q) => q.z - p.z);
     for(const P of polys){
       const path = () => { ctx.beginPath(); P.pts.forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1])); ctx.closePath(); };
-      if(P.shadow){ path(); ctx.fillStyle = `rgba(0,0,0,${P.a})`; ctx.fill(); continue; }
+      if(P.trail || P.dust){ qui_draw(P); continue; }
+      if(P.shadow){ const cx = P.pts.reduce((m, q) => m + q[0], 0) / 4, cy = P.pts.reduce((m, q) => m + q[1], 0) / 4, k2 = 1.22 + P.h * .7;
+        ctx.beginPath(); P.pts.forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](cx + (q[0] - cx) * k2, cy + (q[1] - cy) * k2)); ctx.closePath();
+        ctx.fillStyle = `rgba(0,0,0,${P.a * .35})`; ctx.fill();
+        path(); ctx.fillStyle = `rgba(0,0,0,${P.a * .8})`; ctx.fill(); continue; }
       if((P.kind === 'w' || P.kind === 'b') && tex[P.k]){
         const img = tex[P.k][P.kind], TW = img.width, TH = img.height, q = P.pts.map(p => [p[0], p[1]]);
         texTri(img, [q[0], q[1], q[3]], [[0, 0], [TW, 0], [0, TH]]);
         texTri(img, [q[1], q[2], q[3]], [[TW, 0], [TW, TH], [0, TH]]);
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         path(); ctx.fillStyle = `rgba(0,0,0,${(1 - P.lum) * .85})`; ctx.fill();
+        if(P.spec > .02){ path(); ctx.fillStyle = `rgba(255,245,225,${P.spec * (P.kind === 'b' ? .4 : .22)})`; ctx.fill(); }
       } else {
-        const base = P.kind === 's' ? [107, 86, 64] : [140, 112, 80];
+        const base = P.kind === 's' ? [122, 96, 64] : [156, 124, 84];
         path(); ctx.fillStyle = `rgb(${base.map(v => Math.round(v * P.lum)).join(',')})`; ctx.fill();
       }
       ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = Math.max(.6, W / 500); ctx.lineJoin = 'round'; ctx.stroke();
@@ -1478,6 +1857,7 @@ function walk(){
     if(d !== p.pos){ const fwd = (p.pos - d + N) % N;
       if(fwd > 0 && fwd <= 10){ DISP[p.id] = (d + 1) % N; moving = true; hop.push(p.id); } else DISP[p.id] = p.pos; }
   });
+  $('game').style.setProperty('--qstep', (fastNow() ? 110 : STEP_MS) + 'ms');
   drawTokens(hop);
   const was = walking; walking = moving;
   if(moving) stepTimer = setTimeout(walk, fastNow() ? 110 : STEP_MS);
@@ -1543,7 +1923,8 @@ function throwFx(L, r){
     const c = $('center'); if(!c) return;
     c.classList.remove('kingglow'); void c.offsetWidth; c.classList.add('kingglow');
     c.insertAdjacentHTML('beforeend', `<div class="kingburst" aria-hidden="true">${r.rare ? r.ko : `<span class="hz">${r.zh}</span>`}<small>왕채</small></div>`);
-    const b = c.lastElementChild; setTimeout(() => b.remove(), 1500);
+    c.style.setProperty('--qd', fastNow() ? .5 : 1);
+    const b = c.lastElementChild; setTimeout(() => b.remove(), fastNow() ? 800 : 1500);
   } else if(L.hit) SND.hit();
 }
 /* 유물 그림 (단순화한 그림 · 실물 사진이 아님). 카드 비율 60×80 */
@@ -1606,7 +1987,153 @@ const RELIC_ART = (() => {
       ${[0,1,2,3,4].map(i => `<path d="M16 ${30 + i*7} v4 M44 ${30 + i*7} v4 M15 ${32 + i*7} h2.5 M43 ${32 + i*7} h2.5" stroke="#4a4640" stroke-width=".7"/>`).join('')}
       <path d="M12 72 h36" stroke="#55514a" stroke-width="1.4"/>`,
   };
-  return (id, cls = '') => A[id] ? `<svg class="relicart ${cls}" viewBox="0 0 60 80" aria-hidden="true">${defs}${A[id]}</svg>` : '';
+  return (id, cls = '') => qcard_ART[id] ? (qcard_defs(), `<svg class="relicart qcard_art ${cls}" viewBox="0 0 60 80" aria-hidden="true">${qcard_ART[id]}</svg>`) : A[id] ? `<svg class="relicart ${cls}" viewBox="0 0 60 80" aria-hidden="true">${defs}${A[id]}</svg>` : '';
+})();
+/* [Q-card] 유물 그림 8종(세밀화, 60×80). 실물 사진이 아니라 단순화한 그림. 그라데이션은 문서에 한 번만 둔다 */
+function qcard_defs(){
+  if(document.getElementById('qc-gold')) return;
+  document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="qc-gold" x1="0" x2="1"><stop offset="0" stop-color="#7a5622"/><stop offset=".3" stop-color="#f3d684"/><stop offset=".55" stop-color="#d2ab58"/><stop offset=".8" stop-color="#a47a34"/><stop offset="1" stop-color="#6e4e1e"/></linearGradient>
+    <linearGradient id="qc-goldv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc90"/><stop offset=".6" stop-color="#c9a25a"/><stop offset="1" stop-color="#7a5622"/></linearGradient>
+    <linearGradient id="qc-stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2bcb0"/><stop offset=".5" stop-color="#a39d91"/><stop offset="1" stop-color="#77716a"/></linearGradient>
+    <linearGradient id="qc-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3aea4"/><stop offset=".55" stop-color="#99948a"/><stop offset="1" stop-color="#76726a"/></linearGradient>
+    <linearGradient id="qc-wood" x1="0" x2="1"><stop offset="0" stop-color="#8a6034"/><stop offset=".3" stop-color="#c9a272"/><stop offset=".7" stop-color="#b48a58"/><stop offset="1" stop-color="#7a522a"/></linearGradient>
+    <linearGradient id="qc-bronze" x1="0" x2="1"><stop offset="0" stop-color="#3f4a34"/><stop offset=".3" stop-color="#8e9c72"/><stop offset=".6" stop-color="#6c7a56"/><stop offset="1" stop-color="#3a4430"/></linearGradient>
+    <linearGradient id="qc-silver" x1="0" x2="1"><stop offset="0" stop-color="#7d868f"/><stop offset=".35" stop-color="#f1f4f6"/><stop offset=".65" stop-color="#c2c9d0"/><stop offset="1" stop-color="#6f7882"/></linearGradient>
+    <radialGradient id="qc-niche" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#4a4540"/><stop offset="1" stop-color="#1e1c1a"/></radialGradient>
+  </defs></svg>`);
+}
+const qcard_ART = (() => {
+  const G1 = '#f3d684', G2 = '#c9a25a', G3 = '#7a5622', HI = '#fff3c4';
+  const gold = 'url(#qc-gold)', goldv = 'url(#qc-goldv)';
+  let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const speck = (n, x0, y0, w, h, c, r = .45) => Array.from({length:n}, () => `<circle cx="${(x0 + rnd()*w).toFixed(1)}" cy="${(y0 + rnd()*h).toFixed(1)}" r="${(r*(.5+rnd())).toFixed(2)}" fill="${c}"/>`).join('');
+  /* 글자처럼 보이는 새김 획(실제 글자 아님) */
+  const glyph = (x, y, s, c, w) => { let d = ''; const k = 2 + Math.floor(rnd()*3);
+    for(let i = 0; i < k; i++){ const t = rnd();
+      if(t < .4){ const yy = y + s*(.15 + rnd()*.7); d += `M${(x+s*.1).toFixed(1)} ${yy.toFixed(1)}h${(s*(.5+rnd()*.3)).toFixed(1)}`; }
+      else if(t < .75){ const xx = x + s*(.2 + rnd()*.6); d += `M${xx.toFixed(1)} ${(y+s*.1).toFixed(1)}v${(s*(.5+rnd()*.35)).toFixed(1)}`; }
+      else { d += `M${(x+s*.2).toFixed(1)} ${(y+s*.25).toFixed(1)}l${(s*.55).toFixed(1)} ${(s*.55).toFixed(1)}`; } }
+    return `<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`; };
+  const A = {};
+  // 백제 금동대향로: 봉황 꼭지, 산봉우리 겹친 뚜껑, 두 줄 연꽃잎 몸통, 고개 든 용 받침
+  A.hyangno = (() => {
+    const peak = (x, y, s = 1) => `<path d="M${x-3.4*s} ${y} q1.2 -3.4 3.4 -6 q2.2 2.6 3.4 6z" fill="${goldv}" stroke="${G3}" stroke-width=".45"/><path d="M${x} ${y-5.6*s} q-.6 3 -1.8 5.4" stroke="${HI}" stroke-width=".4" fill="none" opacity=".8"/>`;
+    const rows = [[[27,21],[33,21]],[[24,26],[30,25.5],[36,26]],[[21,31],[27,30.5],[33,30.5],[39,31]],[[18.5,36.5],[24.5,36],[30,35.5],[35.5,36],[41.5,36.5]]];
+    const petal = (x, yb, h, w) => `<path d="M${x} ${yb} q-${w} -${h*.55} 0 -${h} q${w} ${h*.45} 0 ${h}z" fill="${goldv}" stroke="${G3}" stroke-width=".5"/><path d="M${x} ${yb-1} v-${h*.7}" stroke="${G3}" stroke-width=".35"/>`;
+    return `<ellipse cx="30" cy="73" rx="15" ry="2.6" fill="rgba(60,40,15,.35)"/>
+      <path d="M13 71 q1 -8 9 -8.5 q7 -.5 9.5 -3.5 q4.5 -4.5 9.5 0 q4 4 -1 8 q-4 3 -9 0" fill="none" stroke="${G3}" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M13 71 q1 -8 9 -8.5 q7 -.5 9.5 -3.5 q4.5 -4.5 9.5 0 q4 4 -1 8 q-4 3 -9 0" fill="none" stroke="${gold}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M15 69 q2 -4 6 -5 M35 58.5 q3 -1 5 1.5" stroke="${G3}" stroke-width=".4" fill="none"/>
+      ${[[13,71.5],[22,72],[38,72],[46,71]].map(([x,y]) => `<path d="M${x-2} ${y+1} l2 -1.6 l2 1.6 M${x} ${y-.6} v1.8" stroke="${G3}" stroke-width=".7" fill="none" stroke-linecap="round"/>`).join('')}
+      <path d="M24.5 59.5 q-3 -1 -3 -4 q2.5 -1.5 5 0 l3 1 l-1 3z" fill="${gold}" stroke="${G3}" stroke-width=".5"/><circle cx="24" cy="56.6" r=".55" fill="#2a1a08"/><path d="M22.5 55 q-1 -2.5 1 -3.5 M24.5 55 q.5 -2.5 2.5 -2.8" stroke="${G3}" stroke-width=".55" fill="none"/>
+      <rect x="27.2" y="54" width="5.6" height="5.5" rx="1" fill="${gold}" stroke="${G3}" stroke-width=".5"/>
+      <path d="M16 40.2 q0 13 14 15.8 q14 -2.8 14 -15.8z" fill="${gold}" stroke="${G3}" stroke-width=".7"/>
+      ${[18.6,23.2,27.8,32.4,37,41.4].map(x => petal(x, 49.5, 8.5, 2.9)).join('')}
+      ${[21.5,26,30.5,35,39].map(x => petal(x, 55 - Math.abs(x-30)*.22, 9, 3)).join('')}
+      <path d="M16.5 38.6 h27 v2.2 h-27z" fill="${G3}"/>${Array.from({length:9}, (_, i) => `<circle cx="${18.2 + i*3}" cy="39.7" r=".75" fill="${G1}"/>`).join('')}
+      <path d="M17 38.4 q0 -15.5 13 -22 q13 6.5 13 22z" fill="${gold}" stroke="${G3}" stroke-width=".7"/>
+      ${rows.map(r => r.map(([x,y]) => peak(x,y)).join('')).join('')}
+      ${[[21.5,35],[27,34.5],[33,34.5],[38.5,35],[30,29.6],[24.5,29.8],[35.5,29.8],[27,24.6],[33,24.6]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r=".55" fill="${G3}"/>`).join('')}
+      <path d="M22 33 q8 -3 16 0" stroke="${HI}" stroke-width=".35" fill="none" opacity=".6"/>
+      <circle cx="30" cy="16.4" r="1.9" fill="${gold}" stroke="${G3}" stroke-width=".5"/>
+      <path d="M30 15 q6 3 10 -1 q1.6 -3 -.6 -6 q.8 3.4 -2 4.4 q-3 1 -7.4 .6z" fill="${gold}" stroke="${G3}" stroke-width=".45"/>
+      <path d="M29.6 13.2 q-6 .4 -10.4 -4.4 q3.6 1.2 5.6 .4 q-2.6 -1.4 -3 -3.8 q4.4 2.4 7.4 5.4z" fill="${goldv}" stroke="${G3}" stroke-width=".45"/>
+      <path d="M30.6 13.2 q5.4 -1.4 8 -6.4 q-3 1.6 -5 1 q2 -1.8 2 -4 q-3.6 3 -5.6 6.4z" fill="${goldv}" stroke="${G3}" stroke-width=".45"/>
+      <path d="M28 14.6 q1.4 -5 2 -7 q1 -1.6 2.4 -.6 q.6 1.6 -.8 2.6 q.6 2 .4 5z" fill="${gold}" stroke="${G3}" stroke-width=".45"/>
+      <path d="M32.4 6.8 l1.6 .7 l-1.5 .6 M30.6 6.6 q-.6 -2 .8 -2.8 q-.2 1.4 1 1.8" stroke="${G3}" stroke-width=".45" fill="${G1}"/><circle cx="31.6" cy="7.2" r=".35" fill="#2a1a08"/>`;
+  })();
+  // 연꽃무늬 벽돌(부여 외리 문양전 가운데 하나): 네모 벽돌, 연주문 둘레, 여덟 겹잎 연꽃, 연밥, 네 귀 무늬
+  A.lotus = `<rect x="6" y="14" width="48" height="48" rx="1.6" fill="url(#qc-tile)" stroke="#4e4a44" stroke-width="1"/>
+      <path d="M7 61 v-46 h46" stroke="rgba(255,255,255,.35)" stroke-width=".8" fill="none"/>
+      <rect x="9.5" y="17.5" width="41" height="41" fill="none" stroke="#5e5a54" stroke-width=".9"/><rect x="10.3" y="18.3" width="39.4" height="39.4" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".5"/>
+      ${speck(26, 8, 16, 44, 44, 'rgba(60,56,50,.35)')}
+      <circle cx="30" cy="38" r="18.4" fill="#a8a398" stroke="#5e5a54" stroke-width=".8"/>
+      ${Array.from({length:28}, (_, i) => { const a = i/28*Math.PI*2; return `<circle cx="${(30+16.6*Math.cos(a)).toFixed(2)}" cy="${(38+16.6*Math.sin(a)).toFixed(2)}" r=".85" fill="#c9c4b8" stroke="#6e6a62" stroke-width=".3"/>`; }).join('')}
+      <circle cx="30" cy="38" r="15" fill="#9d988d" stroke="#6e6a62" stroke-width=".5"/>
+      ${Array.from({length:8}, (_, i) => `<g transform="rotate(${i*45+22.5} 30 38)"><path d="M30 38 l-1 -12.6 l1 -1.6 l1 1.6z" fill="#8a857b"/></g>`).join('')}
+      ${Array.from({length:8}, (_, i) => `<g transform="rotate(${i*45} 30 38)"><path d="M30 38 q-6 -6.5 -2.8 -13 q1.6 -1.8 2.8 -1 q1.2 -.8 2.8 1 q3.2 6.5 -2.8 13z" fill="#cbc6ba" stroke="#5e5a54" stroke-width=".55"/><path d="M30 36 q-3.8 -4.6 -1.6 -9.4 q1 -1 1.6 -.4 q.6 -.6 1.6 .4 q2.2 4.8 -1.6 9.4z" fill="#b6b1a5"/><path d="M28.6 33 q-1 -3 .6 -6" stroke="rgba(255,255,255,.55)" stroke-width=".5" fill="none"/></g>`).join('')}
+      <circle cx="30" cy="38" r="5" fill="#8e897f" stroke="#4e4a44" stroke-width=".6"/><circle cx="29.3" cy="37.2" r="4" fill="none" stroke="rgba(255,255,255,.25)" stroke-width=".5"/>
+      <circle cx="30" cy="38" r=".8" fill="#4e4a44"/>${Array.from({length:6}, (_, i) => `<circle cx="${(30 + 2.8*Math.cos(i*Math.PI/3)).toFixed(2)}" cy="${(38 + 2.8*Math.sin(i*Math.PI/3)).toFixed(2)}" r=".7" fill="#4e4a44"/>`).join('')}
+      ${[[12,20,0],[48,20,90],[48,56,180],[12,56,270]].map(([x,y,r]) => `<g transform="rotate(${r} ${x} ${y})"><path d="M${x} ${y} q4 0 5 3.4 q-2.4 -.8 -3.2 .4 M${x} ${y} q0 4 3.4 5 q-.8 -2.4 .4 -3.2" stroke="#5e5a54" stroke-width=".7" fill="none"/><circle cx="${x+1.4}" cy="${y+1.4}" r=".9" fill="#6e6a62"/></g>`).join('')}`;
+  // 금동 광배(부여 관북리): 끝이 뾰족한 배 모양, 가장자리 불꽃무늬, 머리광의 연꽃과 구슬 띠, 몸광, 테두리 고리
+  A.halo = (() => {
+    const fl = (x, y, r, s = 1) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 3 q-2.6 -2.4 -.6 -6 q.4 1.8 1.4 2 q-.4 -2.6 1.6 -4.6 q.8 3.4 .2 6.2 q.2 1.6 -1 2.4z" fill="${G1}" stroke="${G3}" stroke-width=".4"/>`;
+    const ring = [[30,9],[22,15],[38,15],[16,25],[44,25],[12.5,37],[47.5,37],[12,50],[48,50],[16,62],[44,62],[23,70],[37,70]];
+    return `<path d="M30 4.5 q21.5 19 19.5 46.5 q-3 17 -19.5 22 q-16.5 -5 -19.5 -22 q-2 -27.5 19.5 -46.5z" fill="${gold}" stroke="${G3}" stroke-width=".8"/>
+      <path d="M30 10 q16.6 15.6 15 41 q-2.4 13.4 -15 17.4 q-12.6 -4 -15 -17.4 q-1.6 -25.4 15 -41z" fill="${goldv}" stroke="${G3}" stroke-width=".6"/>
+      ${[[30,7.5,0],[24.5,11.5,-30],[35.5,11.5,30],[19.5,18,-38],[40.5,18,38],[15.5,27,-55],[44.5,27,55],[13,38,-80],[47,38,80],[13,50.5,-100],[47,50.5,100],[16.5,61,-130],[43.5,61,130],[23,68,-155],[37,68,155]].map(([x,y,r]) => fl(x,y,r,.9)).join('')}
+      ${ring.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="none" stroke="${G3}" stroke-width=".55"/>`).join('')}
+      <ellipse cx="30" cy="52" rx="11.5" ry="12.5" fill="none" stroke="${G3}" stroke-width=".6"/>
+      ${[[24,50],[36,50],[30,59],[26,57],[34,57]].map(([x,y], i) => fl(x, y, i % 2 ? 15 : -15, .75)).join('')}
+      <circle cx="30" cy="30" r="11" fill="${G2}" stroke="${G3}" stroke-width=".7"/>
+      ${Array.from({length:20}, (_, i) => { const a = i/20*Math.PI*2; return `<circle cx="${(30+9.8*Math.cos(a)).toFixed(2)}" cy="${(30+9.8*Math.sin(a)).toFixed(2)}" r=".6" fill="${HI}" stroke="${G3}" stroke-width=".2"/>`; }).join('')}
+      <circle cx="30" cy="30" r="8.6" fill="${G1}" stroke="${G3}" stroke-width=".5"/>
+      ${Array.from({length:10}, (_, i) => `<path d="M30 30 q-2.2 -4.4 0 -8.2 q2.2 3.8 0 8.2z" fill="${G2}" stroke="${G3}" stroke-width=".35" transform="rotate(${i*36} 30 30)"/>`).join('')}
+      <circle cx="30" cy="30" r="2.6" fill="${G1}" stroke="${G3}" stroke-width=".5"/><circle cx="30" cy="30" r="1" fill="${G3}"/>
+      <path d="M22 20 q4 -4 9 -4.2" stroke="${HI}" stroke-width=".6" fill="none" opacity=".7"/>`;
+  })();
+  // 구구단 목간(부여 쌍북리): 나뭇결 있는 긴 나무 조각, 위가 부러진 자리, 먹 글씨 두 줄과 가로 구획선
+  A.gugu = `<path d="M20 9 l3 -2 l2.5 1.6 l3 -2.4 l3.4 2 l3 -1.4 l5.1 2.2 v62 l-4 4 h-12 l-4 -4z" fill="url(#qc-wood)" stroke="#5a3c22" stroke-width=".8"/>
+      ${[23,26.5,33,37].map((x, i) => `<path d="M${x} 9 q${i%2?1:-1} 16 0 32 q${i%2?-1:1} 16 0 32" stroke="rgba(90,58,28,.28)" stroke-width=".45" fill="none"/>`).join('')}
+      <path d="M28.5 47 q2 -2.4 3 0 q-1 2.4 -3 0z" fill="none" stroke="rgba(90,58,28,.4)" stroke-width=".4"/>
+      <path d="M21 33.5 h18 M21 58 h18" stroke="#2a1d12" stroke-width=".45" opacity=".55"/>
+      ${[...'九九八十一'].map((ch, i) => `<text x="34.6" y="${14.6 + i*4.2}" text-anchor="middle" style="font-family:var(--hz)" font-size="4.2" fill="#1a110a">${ch}</text>`).join('')}
+      ${[...'八九七十二'].map((ch, i) => `<text x="25.6" y="${14.6 + i*4.2}" text-anchor="middle" style="font-family:var(--hz)" font-size="4.2" fill="#1a110a">${ch}</text>`).join('')}
+      ${[37.5,42,46.5,51].map(y => glyph(32.4, y, 4.2, 'rgba(26,17,10,.75)', .7) + glyph(23.4, y, 4.2, 'rgba(26,17,10,.6)', .7)).join('')}
+      ${[61,65.5].map(y => glyph(32.4, y, 4, 'rgba(26,17,10,.35)', .65) + glyph(23.4, y, 4, 'rgba(26,17,10,.3)', .65)).join('')}
+      <path d="M21.2 10 v61" stroke="rgba(255,240,210,.35)" stroke-width=".6"/>`;
+  // 사택지적비: 왼쪽이 떨어져 나간 돌 비석 조각, 네모 칸 안의 새김 획(실제 글자 아님), 돌 결
+  A.sataek = `<path d="M15 9 h33 l3 2.6 v57 l-2.4 3.4 h-29 l-3 -3 l1.6 -6 l-4 -5 l2.6 -7 l-3.4 -6 l3 -8 l-2.6 -7 l2.4 -6 l-1.6 -6z" fill="url(#qc-stone)" stroke="#4e4a44" stroke-width=".9"/>
+      <path d="M48 9 l3 2.6 v57 l-2.4 3.4" stroke="#5e5a54" stroke-width="1.2" fill="none"/><path d="M16 10 h31" stroke="rgba(255,255,255,.4)" stroke-width=".7"/>
+      ${speck(34, 13, 11, 36, 60, 'rgba(50,46,42,.3)', .5)}
+      ${Array.from({length:4}, (_, c) => Array.from({length:7}, (_, r) => { const x = 20 + c*7.2, y = 14.5 + r*7.6; return `<rect x="${x}" y="${y}" width="5.8" height="5.8" fill="rgba(70,66,60,.12)" stroke="#6e6a62" stroke-width=".35"/>` + glyph(x + .3, y + .3, 5.2, '#3a3631', .6); }).join('')).join('')}
+      ${Array.from({length:4}, (_, r) => `<rect x="${13.6 + (r%2)}" y="${22 + r*11}" width="4" height="5.8" fill="none" stroke="rgba(110,106,98,.5)" stroke-width=".3"/>`).join('')}
+      <path d="M49 30 l-2 2.5 l1 3 M40 70 l3 -2.4 M22 12 q3 1.6 1 3.6" stroke="#55514a" stroke-width=".5" fill="none"/>`;
+  // 규암리 금동관음보살 입상: 머리광, 세 갈래 보관, 목걸이, 어깨에서 늘어진 천의, 두 단 연꽃 대좌
+  A.gyuam = `<ellipse cx="30" cy="15.5" rx="8" ry="8.6" fill="none" stroke="${G2}" stroke-width=".8" opacity=".85"/><ellipse cx="30" cy="15.5" rx="6.6" ry="7.2" fill="none" stroke="${G2}" stroke-width=".4" opacity=".6" stroke-dasharray="1 1"/>
+      <path d="M25.6 11 l1.6 -4.4 l1.6 2.4 l1.2 -4 l1.2 4 l1.6 -2.4 l1.6 4.4z" fill="${gold}" stroke="${G3}" stroke-width=".45"/><circle cx="30" cy="8.6" r=".7" fill="${HI}"/>
+      <path d="M25.4 11 q-1.6 4 -2 9 M34.6 11 q1.6 4 2 9" stroke="${G3}" stroke-width=".6" fill="none"/>
+      <ellipse cx="30" cy="15.6" rx="3.7" ry="4.6" fill="${gold}" stroke="${G3}" stroke-width=".55"/>
+      <path d="M28.2 15 h1.2 M30.6 15 h1.2 M29.4 18.2 q.6 .4 1.2 0" stroke="${G3}" stroke-width=".4" fill="none"/>
+      <path d="M26.3 20.6 q3.7 2 7.4 0 l3.2 12.6 q-1.2 14 1 26.8 h-15.8 q2.2 -12.8 1 -26.8z" fill="${gold}" stroke="${G3}" stroke-width=".7"/>
+      <path d="M26.2 22.4 q3.8 4.6 7.6 0" stroke="${G3}" stroke-width=".5" fill="none"/>${Array.from({length:7}, (_, i) => `<circle cx="${(26.8 + i*1.07).toFixed(2)}" cy="${(23.4 + Math.sin(i/6*Math.PI)*2.6).toFixed(2)}" r=".45" fill="${HI}" stroke="${G3}" stroke-width=".15"/>`).join('')}
+      <path d="M27.6 30 q-2.6 3 -1.6 7.6 M32.4 30 q2.4 3.2 1.4 7.8" stroke="${G3}" stroke-width=".8" fill="none"/><ellipse cx="30" cy="37.8" rx="2.4" ry="1.6" fill="${G1}" stroke="${G3}" stroke-width=".4"/>
+      ${[42,46,50,54,57.5].map(y => `<path d="M26 ${y} q4 2.4 8 0" stroke="${G3}" stroke-width=".4" fill="none"/>`).join('')}
+      <path d="M26.4 22 q-6 6 -5.4 16 q.4 8 3 12 q1.6 2.4 -.6 5.4 q-1.4 1.6 .4 3.4 M33.6 22 q6 6 5.4 16 q-.4 8 -3 12 q-1.6 2.4 .6 5.4 q1.4 1.6 -.4 3.4" stroke="${G3}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M26.4 22 q-6 6 -5.4 16 q.4 8 3 12 q1.6 2.4 -.6 5.4 q-1.4 1.6 .4 3.4 M33.6 22 q6 6 5.4 16 q-.4 8 -3 12 q-1.6 2.4 .6 5.4 q1.4 1.6 -.4 3.4" stroke="${G1}" stroke-width=".7" fill="none" stroke-linecap="round"/>
+      <path d="M24 44 q6 5 12 0" stroke="${G3}" stroke-width=".6" fill="none"/>
+      <path d="M28 21.6 q-1 14 -.4 37" stroke="${HI}" stroke-width=".5" fill="none" opacity=".55"/>
+      <path d="M17 66.4 q3 -6.6 13 -6.6 q10 0 13 6.6z" fill="${gold}" stroke="${G3}" stroke-width=".7"/>
+      ${[19.5,23.5,27.5,32.5,36.5,40.5].map(x => `<path d="M${x} 66.2 q-2 -3.6 0 -6 q2 2.4 0 6z" fill="${goldv}" stroke="${G3}" stroke-width=".4"/>`).join('')}
+      <rect x="18.5" y="66.2" width="23" height="2.2" fill="${G3}"/>
+      <path d="M17.5 68.4 h25 l1.6 4 h-28.2z" fill="${gold}" stroke="${G3}" stroke-width=".55"/>
+      ${[20,24,28,32,36,40].map(x => `<path d="M${x} 72.2 q.6 -2.6 2 -3.6" stroke="${G3}" stroke-width=".4" fill="none"/>`).join('')}`;
+  // 왕흥사지 사리기: 청동 사리합(연꽃봉오리 꼭지, 몸에 새긴 글), 은 사리병, 금 사리병
+  A.wanghung = `<ellipse cx="29" cy="72.5" rx="24" ry="2.2" fill="rgba(40,30,15,.28)"/>
+      <path d="M7.5 34 h23 v29 q0 2.6 -2.6 2.6 h-17.8 q-2.6 0 -2.6 -2.6z" fill="url(#qc-bronze)" stroke="#2e3524" stroke-width=".8"/>
+      <path d="M6.5 34 q12.5 -8.6 25 0z" fill="url(#qc-bronze)" stroke="#2e3524" stroke-width=".8"/><path d="M6 34 h26 v1.8 h-26z" fill="#4e5a3f" stroke="#2e3524" stroke-width=".5"/>
+      <path d="M17 27.6 q2 -5.4 4 0z" fill="#8e9c72" stroke="#2e3524" stroke-width=".5"/><path d="M19 23.2 q-2.4 2 0 4.4 q2.4 -2.4 0 -4.4z" fill="#a3b086" stroke="#2e3524" stroke-width=".45"/>
+      <path d="M8.5 40 h21 M8.5 61 h21" stroke="#3e4632" stroke-width=".6"/>
+      <text x="19" y="46.4" text-anchor="middle" style="font-family:var(--hz)" font-size="4.6" fill="#232a1a">丁酉</text>
+      ${[10,13.4,24.6,28].map(x => [48.5,52.6,56.6].map(y => glyph(x - 1.2, y - 1.6, 3, 'rgba(30,36,22,.7)', .45)).join('')).join('')}
+      <path d="M10 36.6 v24" stroke="rgba(220,235,200,.35)" stroke-width="1"/>
+      ${speck(10, 8, 36, 22, 28, 'rgba(120,170,120,.45)', .6)}
+      <path d="M39 65 q-7.2 0 -7.2 -10.6 q0 -8.4 5.4 -10.6 v-4.8 h6.6 v4.8 q5.4 2.2 5.4 10.6 q0 10.6 -7.2 10.6z" fill="url(#qc-silver)" stroke="#6a737c" stroke-width=".7"/>
+      <rect x="36.4" y="36.6" width="8" height="3" rx="1.2" fill="url(#qc-silver)" stroke="#6a737c" stroke-width=".5"/><circle cx="40.4" cy="35.4" r="1.3" fill="#d6dbe0" stroke="#6a737c" stroke-width=".4"/>
+      <path d="M33.6 53 q5.8 2 11.6 0" stroke="#7d8690" stroke-width=".45" fill="none"/><path d="M35 49 q-.6 6 1.4 12" stroke="#fff" stroke-width=".8" fill="none" opacity=".7"/>
+      <path d="M48.4 72 q-3.4 0 -3.4 -5.2 q0 -4 2.2 -5 v-3.2 h2.4 v3.2 q2.2 1 2.2 5 q0 5.2 -3.4 5.2z" fill="${gold}" stroke="${G3}" stroke-width=".5"/>
+      <rect x="47" y="57.4" width="3" height="1.6" rx=".6" fill="${G1}" stroke="${G3}" stroke-width=".35"/><path d="M46.6 64 q-.3 3.6 .8 6" stroke="${HI}" stroke-width=".5" fill="none"/>`;
+  // 창왕명 석조 사리감: 위가 둥근 돌 감실, 깊이 판 아치형 감, 양옆 새김 글 두 줄(획만), 받침
+  A.sarigam = `<path d="M11.5 71 v-45 q0 -16.6 18.5 -16.6 q18.5 0 18.5 16.6 v45z" fill="url(#qc-stone)" stroke="#4e4a44" stroke-width=".9"/>
+      <path d="M13 70 v-44 q0 -15 17 -15.2" stroke="rgba(255,255,255,.38)" stroke-width=".8" fill="none"/>
+      ${speck(30, 12, 12, 36, 58, 'rgba(50,46,42,.3)', .5)}
+      <path d="M21.4 70 v-27.6 q0 -9.6 8.6 -9.6 q8.6 0 8.6 9.6 v27.6z" fill="#5e5a54" stroke="#3e3a35" stroke-width=".6"/>
+      <path d="M23 70 v-27 q0 -8 7 -8 q7 0 7 8 v27z" fill="url(#qc-niche)"/><path d="M37 43 v27" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
+      ${[0,1,2,3,4,5].map(i => glyph(13.4, 29 + i*6.4, 4.4, '#3a3631', .55) + glyph(42.2, 29 + i*6.4, 4.4, '#3a3631', .55)).join('')}
+      <path d="M18.6 28 v40 M41.4 28 v40" stroke="rgba(70,66,60,.3)" stroke-width=".35"/>
+      <path d="M9.5 71 h41 v3.4 h-41z" fill="#8d877c" stroke="#4e4a44" stroke-width=".7"/><path d="M10 71.6 h40" stroke="rgba(255,255,255,.3)" stroke-width=".5"/>`;
+  return A;
 })();
 const trayPrev = {};
 function drawTray(q, i){
@@ -1624,7 +2151,7 @@ function drawTray(q, i){
   const halo = RELICS.findIndex(r => r.id === 'halo');
   const cards = rel.map((k, j) => `<button class="rc${k === halo && q.shield && rel.lastIndexOf(halo) === j ? ' live' : ''}${j >= prev.r ? ' new' : ''}" style="--r:${((j * 37) % 11) - 5}deg" data-k="${k}" aria-label="유물 카드 ${esc(RELICS[k].t)}">${RELIC_ART(RELICS[k].id)}</button>`).join('');
   el.innerHTML = `<div class="coins" title="오수전 ${q.cash}" aria-label="오수전 ${q.cash}">${coins}</div><div class="relics">${cards}</div>`;
-  el.querySelectorAll('.rc').forEach(b => b.onclick = e => { e.stopPropagation(); const cd = RELICS[+b.dataset.k]; openSheet(`<h2>${esc(q.nm)}의 유물 · ${hzify(cd.t)}<span class="tag ${cd.tag}">${TAGN[cd.tag]}</span></h2>${relicBig(cd)}${cd.zh?`<div class="zh">${cd.zh}</div>`:''}<p>${cd.d}</p>${srcLine(cd)}`, 'relic'); });
+  el.querySelectorAll('.rc').forEach(b => b.onclick = e => { e.stopPropagation(); const cd = RELICS[+b.dataset.k]; openSheet(`<h2>${esc(q.nm)}의 유물 · ${hzify(cd.t)}<span class="tag ${cd.tag}">${TAGN[cd.tag]}</span></h2><div class="qcard_rel">${relicBig(cd)}<div class="qcard_tx">${cd.zh?`<div class="zh">${cd.zh}</div>`:''}<p>${cd.d}</p></div></div>${srcLine(cd)}`, 'relic'); });
   trayPrev[q.id] = { n, r: rel.length };
 }
 function showResult(){
@@ -1635,10 +2162,16 @@ function showResult(){
   if(L.spill) $('result').innerHTML = `흩어짐 · ${L.mv}칸 <span class="badge peon">크게 · 빗나감</span>`;
   else $('result').innerHTML = `${r.rare ? '' : `<span class="hz">${r.zh}</span> `}${r.ko} · ${L.mv}칸 <span class="badge ${r.king?'king':'peon'}">${r.king?'왕채 · 한 번 더':'맹채'}</span>${L.hit?`<span class="badge hit">${L.big ? '크게 명중' : '명중 +1'}</span>`:''}`;
   throwFx(L, r);
+  qui_pop(L, r);
   $('faces').textContent = r.how.replace(/\s*\(.*\)/, '');
   $('faces').title = `${L.f.map((b,k) => k<2 ? (b?'소':'꿩') : (b?'검':'흰')).join(' · ')} → ${r.how}${r.pts ? ` · 『오목경』 ${r.pts}점` : ''}`;
  
 }
+let qui_resN = -1;
+function qui_pop(L, r){ const el = $('result'), c = $('center'); if(!el || L.n === qui_resN) return; qui_resN = L.n;
+  if(c) c.style.setProperty('--qd', fastNow() ? .5 : 1);
+  el.classList.toggle('qui_king', !L.spill && !!r.king);
+  el.classList.remove('qui_pop'); void el.offsetWidth; el.classList.add('qui_pop'); }
 function toastSay(t){ const b = $('bubble'); if(!b) return; b.textContent = t; b.style.opacity = 1; clearTimeout(toastSay.t); toastSay.t = setTimeout(() => { b.style.opacity = 0; }, 3600); }
 function phaseText(p){
   if(G.phase === 'buy') return `${CELLS[p.pos].n} 세울까? (${buyCost(p.pos)})`;
@@ -1652,9 +2185,9 @@ function phaseText(p){
 }
 let gauge = { on:false, v:0, dir:1, t:null };
 let BIG = false;   // 이번 던지기를 크게 (던지면 다시 조심히로)
-function gaugeStart(e){ e.preventDefault(); if(gauge.on || !myTurn() || animating() || G.phase !== 'throw') return; gauge.on = true; gauge.v = 0; gauge.dir = 1;
-  gauge.t = setInterval(() => { gauge.v += gauge.dir * 4; if(gauge.v >= 100){ gauge.v = 100; gauge.dir = -1; } if(gauge.v <= 0){ gauge.v = 0; gauge.dir = 1; } const f = $('gfill'); if(f) f.style.width = gauge.v + '%'; }, 22); }
-function gaugeEnd(e){ if(!gauge.on) return; if(e) e.preventDefault(); clearInterval(gauge.t); gauge.on = false; const big = BIG; BIG = false; send({ k:'throw', x: Math.round(gauge.v), big }); }
+function gaugeStart(e){ e.preventDefault(); if(gauge.on || !myTurn() || animating() || G.phase !== 'throw') return; gauge.on = true; gauge.v = 0; gauge.dir = 1; $('throwBtn')?.classList.add('qui_hold');
+  gauge.t = setInterval(() => { gauge.v += gauge.dir * 4; if(gauge.v >= 100){ gauge.v = 100; gauge.dir = -1; } if(gauge.v <= 0){ gauge.v = 0; gauge.dir = 1; } const f = $('gfill'); if(f) f.style.width = gauge.v + '%'; const qb = $('throwBtn'); if(qb) qb.classList.toggle('qui_in', gauge.v >= 70 && gauge.v <= 85); }, 22); }
+function gaugeEnd(e){ if(!gauge.on) return; if(e) e.preventDefault(); clearInterval(gauge.t); gauge.on = false; $('throwBtn')?.classList.remove('qui_hold', 'qui_in'); const big = BIG; BIG = false; send({ k:'throw', x: Math.round(gauge.v), big }); }
 function renderActions(){
   if(!G || !$('actrow')) return;
   if(gauge.on) return;
@@ -1704,13 +2237,15 @@ function wireSide(){
     setTimeout(() => { if(Date.now() >= exitArm) $('exitBtn').classList.remove('arm'); }, 3100);
   };
 }
-function renderLog(){ const L = $('liveLog'); if(!L || !G) return; L.innerHTML = G.log.slice().reverse().map((t,i) => `<div class="${i?'':'new'}">${hzify(esc(t))}</div>`).join(''); }
+let qui_logK = '';
+function renderLog(){ const L = $('liveLog'); if(!L || !G) return; L.innerHTML = G.log.slice().reverse().map((t,i) => `<div class="${i?'':'new'}">${hzify(esc(t))}</div>`).join('');
+  const qk = G.log.length + '|' + G.log[G.log.length - 1]; if(qk !== qui_logK){ if(qui_logK && L.firstElementChild) L.firstElementChild.classList.add('qui_fresh'); qui_logK = qk; } }
 function addBtn(t, fn, main, dis){ const b = document.createElement('button'); b.className = 'btn' + (main?' main':''); b.textContent = t; b.disabled = !!dis; b.onclick = fn; $('actrow').appendChild(b); }
 
 const srcLine = o => o.src ? `<div class="src" style="font-size:12px;color:var(--paper-dim)">출처: ${o.src}</div>` : '';  // 원문 링크(o.url)는 기획 기록용으로만 두고 게임 화면에는 글로만
 const TAGN = { rec:'기록', leg:'설화', fic:'창작', chk:'확인 중', lit:'소설', re:'재현 이름' };
 let sheetMode = null;
-function openSheet(html, mode){ $('sheetIn').innerHTML = `<button class="btn" id="sheetX" aria-label="닫기">✕</button>` + html + `<div class="row"><button class="btn" id="sheetClose">닫기</button></div>`; $('sheet').hidden = false; $('sheet').scrollTop = 0; sheetMode = mode; $('sheetClose').onclick = closeSheet; $('sheetX').onclick = closeSheet; }
+function openSheet(html, mode){ $('sheetIn').innerHTML = `<button class="btn" id="sheetX" aria-label="닫기">✕</button>` + html + `<div class="row"><button class="btn" id="sheetClose">닫기</button></div>`; $('sheet').hidden = false; $('sheet').scrollTop = 0; $('sheet').dataset.mode = mode || ''; sheetMode = mode; $('sheetClose').onclick = closeSheet; $('sheetX').onclick = closeSheet; }
 function closeSheet(){ $('sheet').hidden = true; sheetMode = null; }
 function tollText(i){
   const c = CELLS[i];
@@ -1724,7 +2259,7 @@ function cellClick(i){
     if(G.phase === 'pick' && G.pick && myProps(cur(), G.pick.kind).includes(i)) return send({ k:'pick', x:i });
   }
   const c = CELLS[i], o = G ? G.own[i] : -1;
-  openSheet(`<h2>${hzify(c.n)}${c.tag?`<span class="tag ${c.tag}">${TAGN[c.tag]}</span>`:''}</h2>
+  openSheet(`<h2 class="qcard_h" style="--qgc:${c.g && GROUPS[c.g] ? GROUPS[c.g].color : 'var(--bronze)'}">${hzify(c.n)}${c.tag?`<span class="tag ${c.tag}">${TAGN[c.tag]}</span>`:''}</h2>
     ${c.g ? `<p class="muted">${GROUPS[c.g].name} · 세우는 값 ${c.p}수전 · 통행세 ${tollText(i)}${o>=0?` · 주인 ${esc(G.players[o].nm)}${G.bl[i]>1?` · ${G.bl[i]}단계`:''}${G.tmp[i]?' · 사찰':''}${G.lv[i]?` · 땅값 +${G.lv[i]}`:''}`:''}</p>` : ''}
     <p>${hzify(c.info || '여기 서면 유물 카드를 한 장 뽑는다. 카드마다 유물 이야기와 출처가 있다.')}</p>
     ${c.zh ? `<div class="zh">${c.zh}</div>` : ''}${srcLine(c)}`, 'cell');
@@ -1732,10 +2267,10 @@ function cellClick(i){
 const relicBig = cd => `<figure class="relicbig">${RELIC_ART(cd.id)}<figcaption>단순화한 그림</figcaption></figure>`;
 function showCard(cd){
   if(sheetMode === 'card') return;
-  openSheet(`<h2>유물 카드 · ${hzify(cd.t)}<span class="tag ${cd.tag}">${TAGN[cd.tag]}</span></h2>${relicBig(cd)}${cd.zh?`<div class="zh">${cd.zh}</div>`:''}<p>${cd.d}</p>${srcLine(cd)}`, 'card');
+  openSheet(`<h2>유물 카드 · ${hzify(cd.t)}<span class="tag ${cd.tag}">${TAGN[cd.tag]}</span></h2><div class="qcard_rel">${relicBig(cd)}<div class="qcard_tx">${cd.zh?`<div class="zh">${cd.zh}</div>`:''}<p>${cd.d}</p></div></div>${srcLine(cd)}`, 'card');
 }
 function showEvent(E, t){
-  $('evtIn').innerHTML = `<div class="muted" style="letter-spacing:.2em">${t >= TURNS.length ? '마지막' : turnNo(t)+'턴'} · ${kingOf(E, t)}</div><div class="yr">${E.y}</div><h2>${E.t}<span class="tag ${E.tag}">${TAGN[E.tag]}</span></h2>${E.zh?`<div class="zh">${E.zh}</div>`:''}<p>${E.d}</p><p class="fx">${fxText(E)}</p>${srcLine(E)}<div class="muted" style="font-size:12px">빈 곳을 눌러 닫기</div>`;
+  $('evtIn').innerHTML = `<div class="qcard_scroll"><i class="qcard_rod t"></i><div class="qcard_paper"><span class="qcard_seal" aria-hidden="true">泗沘</span><div class="muted qcard_meta" style="letter-spacing:.2em">${t >= TURNS.length ? '마지막' : turnNo(t)+'턴'} · ${kingOf(E, t)}</div><div class="yr">${E.y}</div><h2>${E.t}<span class="tag ${E.tag}">${TAGN[E.tag]}</span></h2>${E.zh?`<div class="zh">${E.zh}</div>`:''}<p>${E.d}</p><p class="fx">${fxText(E)}</p>${srcLine(E)}</div><i class="qcard_rod b"></i></div><div class="muted qcard_hint" style="font-size:12px">빈 곳을 눌러 닫기</div>`;
   $('evt').hidden = false; clearTimeout(showEvent.t); showEvent.t = setTimeout(() => { $('evt').hidden = true; }, fastNow() ? 2600 : 5200);
   buddhaSay('era');
 }
