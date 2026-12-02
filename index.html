@@ -1995,13 +1995,15 @@ function placeCenter(){
   const gr = g.getBoundingClientRect(), k = stageK(g), pts = ['hTL','hTR','hBR','hBL'].map(id => { const r = $(id).getBoundingClientRect(); return [(r.left - gr.left) / k, (r.top - gr.top) / k]; });
   // 판 안쪽(원근 때문에 위가 좁은 사각형) 안에 들어가는 가장 큰 가로 상자를 찾는다
   const top = Math.min(...pts.map(q => q[1])), bot = Math.max(...pts.map(q => q[1])), H = bot - top;
+  // 아랫줄 칸에 선 말·건물 머리가 판 안쪽으로 솟으므로, 저포 판 아래에 그만큼 비워 둔다(겹쳐 가려지지 않게)
+  const qfit_c = document.querySelector('#board .cell'), qfit_r = qfit_c ? Math.max(18, qfit_c.getBoundingClientRect().height / k * .6) : 26;
   const span = y => { const xs = [];
     for(let i = 0; i < 4; i++){ const p1 = pts[i], p2 = pts[(i + 1) % 4], lo = Math.min(p1[1], p2[1]), hi = Math.max(p1[1], p2[1]);
       if(y >= lo && y <= hi && hi > lo) xs.push(p1[0] + (p2[0] - p1[0]) * (y - p1[1]) / (p2[1] - p1[1])); }
     return xs.length ? [Math.min(...xs), Math.max(...xs)] : [0, -1]; };
   let best = null;
   for(let f = .3; f <= .96; f += .02) for(let m = .3; m <= .7; m += .02){
-    const y1 = top + H * m - H * f / 2, y2 = y1 + H * f; if(y1 < top || y2 > bot) continue;
+    const y1 = top + H * m - H * f / 2, y2 = y1 + H * f; if(y1 < top || y2 > bot - qfit_r) continue;
     const a1 = span(y1), a2 = span(y2), l = Math.max(a1[0], a2[0]) + 8, w = Math.min(a1[1], a2[1]) - 8 - l; if(w <= 0) continue;
     const score = Math.min(w, 3.2 * H * f) * H * f;
     if(!best || score > best.s) best = { s:score, l, t:y1 + 6, w, h:H * f - 12 };
