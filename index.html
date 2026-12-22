@@ -933,6 +933,62 @@ td:first-child,th:first-child{text-align:left}
 #rotate .phone{width:44px;height:74px;border:3px solid var(--bronze);border-radius:8px;animation:turn 2s ease-in-out infinite}
 @keyframes turn{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @media (orientation:portrait) and (max-width:820px){ #rotate{display:flex} }
+/* ===== 휴대폰에서 읽히는 글자와 누르기 쉬운 버튼 (모두 800×450 무대 안의 크기라 기기마다 비율이 같다) ===== */
+#game .cell .lab,#game .cell.corner .lab{max-width:100%;left:0;padding:0 1px 1px 2px}
+#game .cell .nm{line-height:1.08}
+#game .cell .pr{font-size:calc(var(--bw,600px) / 9 * .235);line-height:1.1;color:#f0d79a}
+#game #eraBar #era span{font-size:12px}
+#game.long12 #eraBar #era span{font-size:11.5px;letter-spacing:-.03em}
+#game #eraBar #eraCap{font-size:13px}
+.pc .pl{gap:2px;padding:7px 8px}
+.pc .pl b{font-size:14.5px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0}
+.pc .pl .face{width:calc(var(--pw) * .21)}
+.pc .pl .nums{display:flex;align-items:baseline;justify-content:center;gap:9px;white-space:nowrap}
+.pc .pl .cash{font-size:15px}
+.pc .pl .pts{font-size:19px;font-weight:700;color:#fff3d6;text-shadow:0 1px 2px #000;font-variant-numeric:tabular-nums}
+.pc .pl .pts small{font-size:12px;margin-left:1px;color:#e6d6b2}
+.pc .pl .rank{font-size:12px;line-height:1.3;max-width:100%}
+#sideL .tools{grid-template-columns:repeat(3,1fr);gap:6px}
+#sideL .tools .btn.ico{height:40px;font-size:20px;border-radius:9px}
+#sideL .tools .btn.ico svg{width:21px;height:21px}
+#game.p4 #sideL .tools{gap:4px}#game.p4 #sideL .tools .btn.ico{height:27px}#game.p4 #sideL .tools .btn.ico svg{width:17px;height:17px}
+#sideR #liveLog{font-size:12px;line-height:1.35}
+#game > #center #say{font-size:14.5px}
+#game > #center #bubble{font-size:13px;max-width:380px;width:max-content;overflow:visible}
+#game > #center .badge{font-size:12px}
+.modeseg .seg{font-size:14px;min-width:58px;padding:.2em .7em}
+#game > #center #actrow .btn.throwbtn{min-height:56px}
+.throwbtn .lbl{font-size:18px}.throwbtn .hint{font-size:12px}
+.throwbtn.big .sweet{left:75%;width:7%}
+#game > #center #actrow.ask{flex-wrap:nowrap;gap:8px;width:100%;align-self:stretch}
+#game > #center #actrow.ask .btn{flex:1 1 0;min-width:0;min-height:44px;font-size:17px;padding:.2em .3em}
+#game > #center #actrow.ask .btn.main{flex-grow:1.5}
+#game > #center #stage:has(#deal) #result{display:none}
+#deal{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(201,162,90,.55);border-top:5px solid var(--gc);background:linear-gradient(180deg,#33261d,#1d1511)}
+#deal .dt{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;min-width:0}
+#deal .dt small{font-size:12.5px;color:#cbbfa6}#deal .dt b{font-family:var(--display);font-size:22px;line-height:1.15;color:#f6e3b4}
+#deal .dv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#deal .dv > div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:8px;background:rgba(255,236,200,.07);white-space:nowrap}
+#deal .dv small{font-size:12px;color:#cbbfa6}#deal .dv b{font-size:20px;line-height:1.15;color:#f0b9a8;font-variant-numeric:tabular-nums}#deal .dv .in b{color:#a9dcc0}
+#deal .dv i{font-style:normal;font-size:11.5px;color:#b9ad96}
+/* 안내는 위쪽 시대 띠 자리에: 가운데 판과 막대·버튼을 가리지 않는다 */
+#coach{position:absolute;left:calc(var(--pw) + 16px);right:calc(var(--pw) + 16px);top:5px;height:50px;z-index:11;display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border-radius:10px;background:#f6eedb;color:#2a1d14;border:2px solid #c9a25a;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#coach span{flex:1;min-width:0;font-size:16px;line-height:1.25;text-align:center;font-weight:700;word-break:keep-all}
+#coach button{flex:none;border:0;background:none;color:#7a5a30;font-size:12px;padding:10px 4px;text-decoration:underline}
+.pc .pl b.ln{font-size:11.5px;letter-spacing:-.02em}
+#game > #center #say.ln{font-size:12.5px;letter-spacing:-.02em}
+#game > #center #actrow.gate{gap:5px}#actrow.gate .modeseg .seg{min-width:0;padding:.2em .45em;font-size:13px}
+#game > #center #actrow.gate .btn.throwbtn{padding:4px}#actrow.gate .throwbtn .hint{display:none}#actrow.gate .throwbtn .lbl{font-size:15.5px;letter-spacing:0}
+#game > #center #actrow.gate .btn:not(.throwbtn){font-size:14px;padding:.2em .5em}
+.tray .more{font-size:13px}
+/* 끝 화면: 낮은 화면에서도 버튼이 늘 보이게 */
+#over .res{max-height:calc(100dvh - 20px)}#over .res > *{flex:none}
+#over .res .scores{flex:0 1 auto;min-height:0;overflow-y:auto}#over .scores .sc{flex:none}
+#over .sc .parts{font-size:12px}.sabi .src{font-size:11px}.sabi figcaption{font-size:11px}
+@media (max-width:640px){ #over .in.result{grid-template-columns:minmax(0,1fr);overflow-x:hidden}#over .res{max-height:none}#over .res .scores{overflow:visible} }
+@media (max-height:420px){ #over .res{gap:6px}#over .res h2{font-size:22px}#over .why{font-size:12.5px;line-height:1.4}#over .sc{padding:4px 10px}#over .sc b{font-size:19px} }
+#sheet .quick{border:1px solid var(--bronze);border-radius:10px;padding:10px 12px;background:rgba(201,162,90,.12)}
+#sheet .quick ol{margin:4px 0 8px;padding-left:1.4em}#sheet .quick .btn{font-size:13px}
 </style>
 
 <div id="rotate"><div class="phone"></div><b style="font-family:var(--display)">화면을 가로로 돌려 주세요</b><span class="muted" style="font-size:14px" id="rotTip"></span></div>
@@ -1014,16 +1070,16 @@ const CELLS0 = [
   { t:'gibok', n:'기복 (棋卜)', info:'바둑알을 한 줌 쥐어 홀짝으로 길흉을 본다. 백제 사람들이 점(卜筮)에 밝고 바둑(奕棊)을 특히 좋아했다는 기록에서 떠올린 창작 놀이.', zh:'亦解醫藥卜筮占相之術. … 然尤尙奕棊.', src:'『주서』 이역열전 백제 (바둑알 점 자체는 창작)', tag:'fic' },
   { t:'prop', g:'P', n:'인덕전', p:190, info:'백제문화단지 사비궁의 서궁 외전 (재현 이름).', src:'백제문화단지 재현 건물', tag:'re' },
   { t:'prop', g:'S', n:'정사암', p:150, info:'재상을 뽑을 때 후보의 이름을 함에 넣어 바위에 두었다가, 도장 자국이 찍힌 사람을 재상으로 삼았다는 바위. 누구든 여기 서면 정사암 회의가 열려, 왕채가 나오면 좌평이 된다.', zh:'國家將議宰相。則書當選者名。或三四函封置嵒上。須臾取看。名上有印跡者為相。', src:'『삼국유사』 권2 기이 남부여·전백제 「정사암의 유래」 · 국사편찬위원회 한국사데이터베이스', url: DB + 'sy_002r_0010_0200_0050', tag:'leg' },
-  { t:'away', n:'왜국 파견 · 오경박사', sn:'왜국 파견', info:'백제는 513년 오경박사 단양이를, 516년 고안무를 왜에 보내 교대하게 했다(무령왕 때). 여기 멈추면 사신으로 떠나 한 번 쉬고, 돌아올 때 50수전을 받는다.', zh:'五經博士王柳貴代固德馬丁安 … 別奉勅貢易博士施德王道良·曆博士固德王保孫<div class="muted" style="font-size:11px">원문: 『일본서기』 권19 흠명 15년 2월 (554년)</div>', tag:'rec', ...ek('E0036601','역박사',' · 근거 사료는 『일본서기』') },
+  { t:'away', n:'왜국 파견 · 오경박사', sn:'왜국행', info:'백제는 513년 오경박사 단양이를, 516년 고안무를 왜에 보내 교대하게 했다(무령왕 때). 여기 멈추면 사신으로 떠나 한 번 쉬고, 돌아올 때 50수전을 받는다.', zh:'五經博士王柳貴代固德馬丁安 … 別奉勅貢易博士施德王道良·曆博士固德王保孫<div class="muted" style="font-size:11px">원문: 『일본서기』 권19 흠명 15년 2월 (554년)</div>', tag:'rec', ...ek('E0036601','역박사',' · 근거 사료는 『일본서기』') },
   { t:'prop', g:'C', n:'증산성', p:120, info:'부여 규암면 신성리에 있는 산성. 사적.', tag:'rec', ...ek('E0024379','부여군') },
   { t:'prop', g:'C', n:'나성', p:130, gate:true, info:'사비 도성을 둘러싸 안팎을 가르던 바깥 성. 538년 무렵 쌓은 것으로 보며, 북쪽과 동쪽 성벽 약 6.6km가 확인되었다. 관문 칸: 여기 멈추면 다음 차례에 왕채가 나와야 나간다(『오목경』 「非王采不出關」을 빌린 창작 규칙). 30수전을 내고 나가도 된다.', tag:'rec', ...ek('E0024388','부여나성') },
   { t:'prop', g:'F', n:'구드래 나루', p:120, info:'부소산 서쪽 기슭 백마강가의 나루. 2009년 「부여 구드래 일원」으로 명승이 되었다.', tag:'rec', ...ek('E0069836','부여 구드래 일원') },
-  { t:'prop', g:'C', n:'부소산성', p:140, gate:true, info:'부소산 일대의 산성. 사비 도성의 왕성이자 방어성, 후원 구실을 했다. 관문 칸: 여기 멈추면 다음 차례에 왕채가 나와야 나간다(창작 규칙). 30수전을 내고 나가도 된다.', tag:'rec', ...ek('E0024406','부여 부소산성') },
+  { t:'prop', g:'C', n:'부소산성', sn:'부소 산성', p:140, gate:true, info:'부소산 일대의 산성. 사비 도성의 왕성이자 방어성, 후원 구실을 했다. 관문 칸: 여기 멈추면 다음 차례에 왕채가 나와야 나간다(창작 규칙). 30수전을 내고 나가도 된다.', tag:'rec', ...ek('E0024406','부여 부소산성') },
   { t:'rite', n:'구태묘 제사', sn:'구태묘', info:'『주서』 백제전 등은 백제의 시조를 구태라 하고, 백제 사람들이 구태의 사당에 제사를 지냈다고 전한다. 이 칸에 서면 모두가 40수전씩 받는다.', zh:'又每歲四祠其始祖仇台之廟<div class="muted" style="font-size:11px">원문: 『주서』 권49 이역열전 백제</div>', tag:'rec', ...ek('E0006085','구태',' · 근거 사료는 『주서』·『수서』 백제전') },
   { t:'prop', g:'C', n:'가림성', p:150, info:'사비 도성을 지키려고 성흥산에 쌓은 산성. 『삼국사기』에 따라 501년(동성왕 23)에 쌓은 것으로 본다. 성흥산성이라고도 불렀다.', zh:'八月, 築加林城<div class="muted" style="font-size:11px">원문: 『삼국사기』 권26 동성왕 23년 8월</div>', tag:'rec', ...ek('E0024415','부여 가림성') },
   { t:'prop', g:'C', n:'청산성', p:160, info:'부여읍 쌍북리에 있는 산성. 사적.', tag:'rec', ...ek('E0024379','부여군') },
   { t:'card', n:'유물 카드' },
-  { t:'prop', g:'C', n:'석성산성', p:170, info:'사비 도성의 남동쪽 바깥 관문을 지키려고 6세기 전반에 쌓은 돌 산성. 세 겹 성벽이 있다.', tag:'rec', ...ek('E0024411','부여 석성산성') },
+  { t:'prop', g:'C', n:'석성산성', sn:'석성 산성', p:170, info:'사비 도성의 남동쪽 바깥 관문을 지키려고 6세기 전반에 쌓은 돌 산성. 세 겹 성벽이 있다.', tag:'rec', ...ek('E0024411','부여 석성산성') },
   { t:'prop', g:'S', n:'낙화암', p:150, info:'부소산 북쪽 백마강가 절벽. 백제가 무너질 때 여인들이 몸을 던졌다고 전한다. 본래 이름은 타사암이었고, 후궁이 궁녀로 바뀌어 전해지며 꽃에 빗댄 이름이 붙었다고 본다.', zh:'扶餘城北角有大岩, 下臨江水 … 相率至此, 投江而死, 故俗云墮死岩<div class="muted" style="font-size:11px">원문: 『삼국유사』 권1 태종춘추공에 인용된 「백제고기」 (같은 대목에서 일연은 속설이 잘못 전해진 것이라고 적음)</div>', tag:'leg', ...ek('E0011673','낙화암',' · 『삼국유사』에 인용된 백제고기') },
   { t:'prop', g:'T', n:'용정리 사지', p:180, info:'부여읍 용정리의 백제 절터. 금당 터로 보이는 기단이 남아 있다.', tag:'rec', ...ek('E0039669','용정리 사지') },
   { t:'prop', g:'T', n:'고란사', p:190, info:'부소산 백마강가의 절. 백제 때 지었다는 이야기가 전하고, 절 벼랑에 자라는 고란초에서 이름이 왔다고 한다.', tag:'leg', ...ek('E0003413','부소산 고란사') },
@@ -1031,9 +1087,9 @@ const CELLS0 = [
   { t:'gibok', n:'기복 (棋卜)', info:'바둑알을 한 줌 쥐어 홀짝으로 길흉을 본다 (창작 놀이).', zh:'亦解醫藥卜筮占相之術. … 然尤尙奕棊.', src:'『주서』 이역열전 백제 (바둑알 점 자체는 창작)', tag:'fic' },
   { t:'prop', g:'T', n:'능산리 절터', p:210, info:'왕릉 곁에 있던 절의 터. 1993년 금동대향로가 나왔고, 1995년 목탑 터에서 창왕 13년 정해년에 \'매□공주\'(□는 읽을 수 없는 글자)가 사리를 공양했다는 글이 새겨진 돌 사리감이 나왔다. 정해년은 567년이다.', zh:'百濟昌王十三秊太歲在丁亥妹□公主供養舍利<div class="muted" style="font-size:11px">원문: 창왕명 석조 사리감 명문</div>', tag:'rec', ...ek('E0022382','부여 능산리 사지 석조 사리감') },
   { t:'song', n:'과하마', info:'무왕 22년(621) 10월, 당에 사신을 보내 과하마(키 작은 말)를 바쳤다. 작은 말을 타고 판 위 아무 칸으로나 건너간다. 출발을 지나면 한 바퀴로 친다.', zh:'冬十月, 遣使入唐, 獻果下馬', tag:'rec', ...sg('sg_027r_0050_0210','권27 무왕 (621년 10월)') },
-  { t:'prop', g:'T', n:'왕흥사지', p:220, info:'백마강 건너편의 절터. 목탑 터에서 나온 사리기(국보)에는 창왕이 정유년(577) 죽은 왕자를 위해 절을 세웠다고 새겨져 있어, 『삼국사기』의 법왕 창건·무왕 완성 기록과 엇갈린다. 공양품 가운데 중국 돈 상평오수전도 있었다.', tag:'rec', ...ek('E0039190','부여 왕흥사지') },
-  { t:'prop', g:'S', n:'국립부여박물관', p:150, info:'금동대향로와 사택지적비를 볼 수 있는 박물관. 여기 서면 유물 카드를 한 장 본다.', tag:'rec', ...ek('E0006225','국립부여박물관') },
-  { t:'prop', g:'T', n:'정림사지', p:230, info:'사비 도성 한가운데 있던 절터. 국보 오층석탑(높이 8.33m)은 첫층에 당나라 장수 소정방이 백제를 평정한 공을 기리는 글이 새겨져 한때 「평제탑」으로 불렸다.', zh:'大唐平百濟國碑銘<div class="muted" style="font-size:11px">원문: 탑 첫층에 새긴 글의 제목</div>', tag:'rec', ...ek('E0024447','부여 정림사지 오층석탑') },
+  { t:'prop', g:'T', n:'왕흥사지', sn:'왕흥 사지', p:220, info:'백마강 건너편의 절터. 목탑 터에서 나온 사리기(국보)에는 창왕이 정유년(577) 죽은 왕자를 위해 절을 세웠다고 새겨져 있어, 『삼국사기』의 법왕 창건·무왕 완성 기록과 엇갈린다. 공양품 가운데 중국 돈 상평오수전도 있었다.', tag:'rec', ...ek('E0039190','부여 왕흥사지') },
+  { t:'prop', g:'S', n:'국립부여박물관', sn:'부여 박물관', p:150, info:'금동대향로와 사택지적비를 볼 수 있는 박물관. 여기 서면 유물 카드를 한 장 본다.', tag:'rec', ...ek('E0006225','국립부여박물관') },
+  { t:'prop', g:'T', n:'정림사지', sn:'정림 사지', p:230, info:'사비 도성 한가운데 있던 절터. 국보 오층석탑(높이 8.33m)은 첫층에 당나라 장수 소정방이 백제를 평정한 공을 기리는 글이 새겨져 한때 「평제탑」으로 불렸다.', zh:'大唐平百濟國碑銘<div class="muted" style="font-size:11px">원문: 탑 첫층에 새긴 글의 제목</div>', tag:'rec', ...ek('E0024447','부여 정림사지 오층석탑') },
   { t:'prop', g:'T', n:'부소산 사지', p:240, info:'부소산성 서쪽 기슭의 절터(서복사지). 강당이 없고 탑 터에서 금동 장식이 나와, 왕실이나 귀족의 원당으로 본다.', tag:'rec', ...ek('E0077885','서복사지') },
 ];
 // 정사각형 판(9×9 둘레 32칸): 귀퉁이가 0·8·16·24에 오도록 순서만 바꾼다
@@ -1245,13 +1301,15 @@ function act(pid, a){
   if(G.phase === 'card' && a.k === 'ok'){ G.card = null; G.phase = G.pick ? 'pick' : 'throw'; if(G.pick) return done(); return endMove(p); }
 }
 function done(){ G.seq++; publish(); }
-/* 크게 던지기: 명중하면 세 번 던져 가장 좋은 쪽(왕채 먼저, 그다음 칸 수), 빗나가면 막대가 흩어져 2칸만 (게임용).
-   컴퓨터끼리 시험에서 명중률 47% 안팎이 본전: 잘 맞히는 사람에게 이득 */
+/* 크게 던지기: 명중하면 두 번 던져 좋은 쪽(왕채 먼저, 그다음 칸 수), 빗나가면 막대가 흩어져 2칸만 (게임용).
+   명중 띠도 조심히(70~85)의 절반(75~82). 컴퓨터끼리 시험에서 절반쯤 맞히면 본전 */
+const SWEET = big => big ? [75, 82] : [70, 85];
+const inSweet = (v, big) => { const [a, b] = SWEET(big); return v >= a && v <= b; };
 const better = (a, b) => { const ra = OUT[a.k], rb = OUT[b.k]; if(ra.king !== rb.king) return ra.king ? a : b; return rb.move > ra.move ? b : a; };
 function doThrow(p, power, big){
-  const hit = power >= 70 && power <= 85;
+  const hit = inSweet(power, big);
   let t = throwSticks();
-  if(big && hit) t = better(better(t, throwSticks()), throwSticks());
+  if(big && hit) t = better(t, throwSticks());
   // 조심히: 왕채가 나와도 절반은 막대가 한 번 더 굴러 결과가 바뀐다 (왕채 12.5% → 약 7%, 게임용)
   if(!big && OUT[t.k].king && Math.random() < .5) t = throwSticks();
   let r = OUT[t.k], mv = r.move + (hit ? 1 : 0), spill = false;
@@ -1418,9 +1476,12 @@ function applyEvent(E){
   if(G.mod === 'gungnam') G.fx.gungnam = true;
   if(G.mod === 'palaceLv') G.own.forEach((o,k) => { if(o >= 0 && CELLS[k].g === 'P' && G.lv[k] < 2) G.lv[k]++; });
 }
+/* 건물 점수: 들어간 값의 1.7배 ÷ 10. 예전(1배)에는 하나도 안 지어도 40%대로 이겼다 */
+const PROP_MUL = 1.7;
+const propPts = k => Math.round(spent(k) * PROP_MUL / 10) + G.lv[k]*8 + G.tmp[k]*10;
 function score(p, i){
   let props = 0;
-  G.own.forEach((o,k) => { if(o === i) props += Math.round(spent(k) / 10) + G.lv[k]*8 + G.tmp[k]*10; });
+  G.own.forEach((o,k) => { if(o === i) props += propPts(k); });
   const groups = ['P','C','T'].filter(g => fullGroup(i, g)).length * 80;
   const cash = Math.floor(p.cash / 10), stamps = p.seen.length * 5, rank = p.rank * 10 + (p.rank === 10 ? 50 : 0);
   return { props, groups, cash, stamps, rank, total: props + groups + cash + stamps + rank };
@@ -1450,7 +1511,8 @@ function aiDecide(p){
     // 크게: 깐깐한 부처님은 자주, 보통은 뒤처졌거나 관문에 갇혔을 때만
     const i = idx(p), behind = G.players.some((q,j) => j !== i && !q.out && score(q,j).total > score(p,i).total + 60);
     const big = Math.random() < (L.big || 0) || (L.bigBehind && (behind || p.gate) && Math.random() < .5);
-    return { k:'throw', big, x: Math.random() < L.hit ? 70 + Math.floor(Math.random()*16) : Math.floor(Math.random()*101) };
+    const [sa, sb] = SWEET(big);
+    return { k:'throw', big, x: Math.random() < L.hit ? sa + Math.floor(Math.random()*(sb - sa + 1)) : Math.floor(Math.random()*101) };
   }
   if(G.phase === 'buy') return { k: p.cash - buyCost(p.pos) >= L.buy ? 'buy' : 'skip' };
   if(G.phase === 'up') return { k: p.cash - upCostNow(p.pos) >= L.up ? 'up' : 'skip' };
@@ -1690,7 +1752,7 @@ function buildBoard(){
     d.className = 'cell' + (['start','away','rite','song'].includes(c.t) ? ' corner' : '') + (['card','gibok'].includes(c.t) ? ' cardc' : '') + (c.g ? ' qg' + c.g : '') + (c.gate ? ' qgate' : '');
     d.style.gridRow = r; d.style.gridColumn = col; d.style.zIndex = r * 10; d.id = 'c'+i; d.tabIndex = 0;
     d.innerHTML = (c.g ? `<div class="band" style="background:${GROUPS[c.g].color}"></div>` : '') +
-      (MODEL3[c.t] ? MODEL3[c.t] + (c.t === 'away' ? '<div class="water"></div>' : '') : CORNER_ART[c.t] ? `<div class="cimg">${CORNER_ART[c.t]}</div>` : '') + `<div class="lab"><div class="nm">${hzify(c.sn || c.n)}</div>` + (c.p ? `<div class="pr">${c.p}${c.gate?' · 관문':''}</div>` : '') + `</div><div class="bld"></div>`;
+      (MODEL3[c.t] ? MODEL3[c.t] + (c.t === 'away' ? '<div class="water"></div>' : '') : CORNER_ART[c.t] ? `<div class="cimg">${CORNER_ART[c.t]}</div>` : '') + `<div class="lab"><div class="nm">${hzify(c.sn || c.n)}</div>` + (c.gate ? '<div class="pr">관문</div>' : '') + `</div><div class="bld"></div>`;
     d.onclick = () => cellClick(i);
     d.onkeydown = e => { if(e.key === 'Enter') cellClick(i); };
     b.appendChild(d);
@@ -2013,6 +2075,18 @@ function placeCenter(){
 function sizeBoard(){ const b = $('board'); if(b) b.style.setProperty('--bw', b.offsetWidth + 'px'); }
 /* 판 맞추기: 기울이고 돌린 판의 실제 크기를 재서, 시대 띠 아래 · 양쪽 플레이어 카드 사이 빈 곳에 꽉 차게 키우고 가운데로 옮긴다 */
 const boxOf = b => { const rs = [b, ...b.querySelectorAll(':scope > .edge')].map(e => e.getBoundingClientRect()); const l = Math.min(...rs.map(r => r.left)), t = Math.min(...rs.map(r => r.top)), rr = Math.max(...rs.map(r => r.right)), bb = Math.max(...rs.map(r => r.bottom)); return { left:l, top:t, right:rr, bottom:bb, width:rr - l, height:bb - t }; };
+/* 칸 이름: 칸 안에 들어가는 가장 큰 글자로. 먼 윗줄은 원근으로 작아지는 만큼 더 크게 시작한다 */
+let namesFor = 0;
+function fitNames(){
+  const bw = $('board')?.offsetWidth; if(!bw || Math.abs(bw - namesFor) < 1) return; namesFor = bw;
+  document.querySelectorAll('#game .cell').forEach(el => {
+    const nm = el.querySelector('.nm'), lab = el.querySelector('.lab'); if(!nm) return;
+    const n = +el.id.slice(1), far = n >= 16 && n <= 24, u = bw / 9, corner = el.classList.contains('corner');
+    let f = far ? .31 : .27;
+    for(; f > .15; f -= .01){ nm.style.fontSize = (u * f) + 'px';
+      if(nm.scrollWidth <= nm.clientWidth && lab.offsetWidth <= el.clientWidth && lab.offsetHeight <= el.clientHeight * (corner ? .4 : el.querySelector('.pr') ? .95 : .72)) break; }
+  });
+}
 function fitBoard(){
   const b = $('board'), g = $('game'); if(!b || g.hidden) return;
   fitStage();
@@ -2029,7 +2103,7 @@ function fitBoard(){
     b.style.setProperty('--dx', (dx + (left + right) / 2 - (r.left + r.right) / 2) + 'px');
     b.style.setProperty('--dy', (dy + (top + bot) / 2 - (r.top + r.bottom) / 2) + 'px');
   }
-  sizeBoard(); placeCenter(); if(G) drawTokens();
+  sizeBoard(); fitNames(); placeCenter(); if(G) drawTokens();
 }
 addEventListener('resize', () => setTimeout(fitBoard, 80));
 if(window.visualViewport) visualViewport.addEventListener('resize', () => setTimeout(fitBoard, 80));
@@ -2136,13 +2210,13 @@ function render(){
   if(L && L.n !== lastThrowN){ lastThrowN = L.n; const ms = throwAnim(L); $('result').innerHTML = '<span class="muted" style="font-size:.6em">막대가 구른다…</span>'; $('faces').textContent = ''; setTimeout(showResult, ms); }
   else if(Date.now() >= throwingUntil){ if(!L) setSticksStatic(null); showResult(); }
   [0,1,2,3].forEach(k => { const el = $('pc'+k); if(el){ el.hidden = !G.players[k]; } const tr = $('tr'+k); if(tr) tr.hidden = !G.players[k] || G.players[k].out; });
-  $('game').classList.toggle('p4', !!G.players[3]); $('game').classList.toggle('p3', !!G.players[2]);
+  $('game').classList.toggle('p4', !!G.players[3]); $('game').classList.toggle('p3', !!G.players[2]); $('game').classList.toggle('long12', !G.short);
   G.players.forEach((q,i) => drawTray(q, i));
   G.players.forEach((q,i) => {
     const s = score(q,i), rk = RANKS[q.rank];
     qperf_html($('pc'+i), `<div class="pl${i===G.turn&&!G.over?' cur':''}${q.out?' out':''}"><span class="face">\u0001</span>
-      <b>${esc(q.nm)}</b><span class="cash">${q.out ? '탈락' : q.cash}</span>
-      <span class="rank">${rk.n} ${rk.g}품 · ${q.laps}바퀴 · ${s.total}점${q.shield?' · 광배':''}${q.gate?' · 관문':''}${q.away?' · 왜국':''}${q.rank===10?` · 출발 ${Math.max(0,q.zp)}/2`:''}</span></div>`, () => chibi(q, i), [q.id, q.c, q.rank, q.nm, SOLO.on, SOLO.ep].join('|')); });
+      <b${q.nm.length > 7 ? ' class="ln"' : ''}>${esc(q.nm)}</b><span class="nums"><span class="cash">${q.out ? '탈락' : q.cash}</span><span class="pts">${s.total}<small>점</small></span></span>
+      <span class="rank">${rk.n} · ${q.gate ? '관문에 막힘' : q.away ? '왜국에 감' : q.rank===10 ? `출발 ${Math.max(0,q.zp)}/2` : q.laps + '바퀴'}</span></div>`, () => chibi(q, i), [q.id, q.c, q.rank, q.nm, SOLO.on, SOLO.ep].join('|')); });
   walk();
   if(G.evtN !== lastEvtN){ lastEvtN = G.evtN; const E = curEvent(), t = G.era; setTimeout(() => showEvent(E, t), animating() ? 1500 : 100); }
   if(G.note && G.note.n !== lastNoteN){ lastNoteN = G.note.n; const t = G.note.t; setTimeout(() => toastSay(t), animating() ? 1300 : 0); }
@@ -2412,32 +2486,77 @@ function qui_pop(L, r){ const el = $('result'), c = $('center'); if(!el || L.n =
   el.classList.toggle('qui_king', !L.spill && !!r.king);
   el.classList.remove('qui_pop'); void el.offsetWidth; el.classList.add('qui_pop'); }
 function toastSay(t){ const b = $('bubble'); if(!b) return; b.textContent = t; b.style.opacity = 1; clearTimeout(toastSay.t); toastSay.t = setTimeout(() => { b.style.opacity = 0; }, 3600); }
+/* 지을지·올릴지·인수할지 묻는 카드: 내는 값 · 상대가 밟으면 내는 돈 · 내 점수를 한눈에 */
+function dealTry(k, own, bl, f){ const o = G.own[k], b = G.bl[k]; G.own[k] = own; G.bl[k] = bl; const v = f(); G.own[k] = o; G.bl[k] = b; return v; }
+function dealInfo(p){
+  const k = p.pos, me = idx(p), ph = G.phase, lvl = G.bl[k] || 1;
+  const cost = ph === 'buy' ? buyCost(k) : ph === 'up' ? upCostNow(k) : takeCost(k), bl = ph === 'buy' ? 1 : ph === 'up' ? lvl + 1 : lvl;
+  const now = score(p, me).total;
+  const r = dealTry(k, me, bl, () => ({ fee: Math.round(portToll(k, toll(k, 8)) * modToll(k) / 5) * 5, after: score({ ...p, cash: p.cash - cost }, me).total }));
+  return { k, cost, left: p.cash - cost, fee: r.fee, about: CELLS[k].g === 'S', pts: r.after - now, bl };
+}
+function dealCard(p){
+  const old = $('deal'); if(old) old.remove();
+  if(!['buy','up','take'].includes(G.phase) || !myTurn() || animating()) return;
+  const d = dealInfo(p), c = CELLS[d.k], t = { buy:'빈 땅이에요', up:`내 건물 · ${d.bl}단계로 올리기`, take:`${G.players[G.own[d.k]]?.nm || '상대'}의 건물 가져오기` }[G.phase];
+  $('mid').insertAdjacentHTML('beforeend', `<div id="deal" style="--gc:${GROUPS[c.g].color}"><div class="dt"><small>${esc(t)}</small><b>${hzify(c.n)}</b></div>
+    <div class="dv"><div><small>내는 돈</small><b>${d.cost}</b><i>남는 돈 ${d.left}</i></div><div class="in"><small>상대가 밟으면</small><b>${d.about ? '약 ' : ''}+${d.fee}</b><i>밟을 때마다</i></div><div class="in"><small>내 점수</small><b>${d.pts >= 0 ? '+' : '−'}${Math.abs(d.pts)}</b><i>지금 바로</i></div></div></div>`);
+}
+/* 첫 판 안내: 상황이 처음 나올 때 한 번씩만. 본 것은 이 기기에 기억한다 */
+const COACH = {
+  throw1:'버튼을 꾹 누르고 있다가, 초록 띠에서 손을 떼세요',
+  throw2:'목표: 660년이 오기 전에 상대보다 점수를 많이!',
+  throw3:'‘크게’는 왕채가 잘 나와요. 대신 빗나가면 2칸뿐',
+  buy:'지으면 점수가 오르고, 상대가 밟을 때마다 돈을 받아요',
+  up:'단계를 올리면 받는 돈이 두 배, 세 배가 돼요',
+  take:'돈을 더 내고 상대 건물을 빼앗을 수 있어요',
+  gate:'관문이에요. 왕채가 나오거나 30수전을 내야 나가요',
+  tp:'과하마를 탔어요. 가고 싶은 칸을 누르세요',
+};
+let coachSeen = {}, coachOff = false, coachNow = null;
+try{ coachSeen = JSON.parse(localStorage.getItem('jeopo-coach') || '{}') || {}; coachOff = !!coachSeen.off; }catch(e){}
+const coachSave = () => { try{ localStorage.setItem('jeopo-coach', JSON.stringify({ ...coachSeen, off: coachOff })); }catch(e){} };
+function coachPick(p){
+  if(coachOff || NET || !myTurn() || animating()) return null;
+  const ph = G.phase;
+  if(ph === 'throw'){ if(p.gate) return coachSeen.gate ? null : 'gate'; return ['throw1','throw2','throw3'].find(k => !coachSeen[k]) || null; }
+  return ['buy','up','take','tp'].includes(ph) && !coachSeen[ph] ? ph : null;
+}
+// 안내를 본 뒤 그 행동을 하면 다음부터 안 나온다
+function coachDone(){ if(coachNow){ coachSeen[coachNow] = 1; coachNow = null; coachSave(); } }
+function drawCoach(p){
+  const old = $('coach'); if(old) old.remove();
+  coachNow = G.over ? null : coachPick(p); if(!coachNow) return;
+  $('game').insertAdjacentHTML('beforeend', `<div id="coach" role="status"><span>${COACH[coachNow]}</span><button type="button" id="coachX" aria-label="안내 그만 보기">그만 보기</button></div>`);
+  $('coachX').onclick = () => { coachOff = true; coachNow = null; coachSave(); $('coach').remove(); };
+}
 function phaseText(p){
-  if(G.phase === 'buy') return `${CELLS[p.pos].n} 세울까? (${buyCost(p.pos)})`;
-  if(G.phase === 'up') return `${G.bl[p.pos]+1}단계로 올릴까? (${upCostNow(p.pos)})`;
-  if(G.phase === 'take'){ const o = G.players[G.own[p.pos]]; return `인수할까? (${takeCost(p.pos)})`; }
+  if(G.phase === 'buy') return '여기에 지을까요?';
+  if(G.phase === 'up') return '한 단계 올릴까요?';
+  if(G.phase === 'take') return '이 건물을 가져올까요?';
   if(G.phase === 'tp') return '갈 칸을 누르세요';
   if(G.phase === 'pick') return '내 건물을 누르세요';
   if(G.phase === 'card') return myTurn() ? '유물 카드' : '유물 카드 보는 중';
-  if(p.gate) return '관문 · 왕채가 나와야 통과';
+  if(p.gate) return '왕채면 관문 통과';
   return '막대를 던질 차례';
 }
 let gauge = { on:false, v:0, dir:1, t:null };
 let BIG = false;   // 이번 던지기를 크게 (던지면 다시 조심히로)
 function gaugeStart(e){ e.preventDefault(); if(gauge.on || !myTurn() || animating() || G.phase !== 'throw') return; gauge.on = true; gauge.v = 0; gauge.dir = 1; $('throwBtn')?.classList.add('qui_hold');
-  gauge.t = setInterval(() => { gauge.v += gauge.dir * 4; if(gauge.v >= 100){ gauge.v = 100; gauge.dir = -1; } if(gauge.v <= 0){ gauge.v = 0; gauge.dir = 1; } const f = $('gfill'); if(f) f.style.width = gauge.v + '%'; const qb = $('throwBtn'); if(qb) qb.classList.toggle('qui_in', gauge.v >= 70 && gauge.v <= 85); }, 22); }
+  gauge.t = setInterval(() => { gauge.v += gauge.dir * 2.5; if(gauge.v >= 100){ gauge.v = 100; gauge.dir = -1; } if(gauge.v <= 0){ gauge.v = 0; gauge.dir = 1; } const f = $('gfill'); if(f) f.style.width = gauge.v + '%'; const qb = $('throwBtn'); if(qb) qb.classList.toggle('qui_in', inSweet(Math.round(gauge.v), BIG)); }, 22); }
 function gaugeEnd(e){ if(!gauge.on) return; if(e) e.preventDefault(); clearInterval(gauge.t); gauge.on = false; $('throwBtn')?.classList.remove('qui_hold', 'qui_in'); const big = BIG; BIG = false; send({ k:'throw', x: Math.round(gauge.v), big }); }
 function renderActions(){
   if(!G || !$('actrow')) return;
   if(gauge.on) return;
   const p = cur(), mine = myTurn() && !animating();
   $('say').innerHTML = G.over ? '판이 끝났다.' : `<span id="tleft"></span><b style="color:${p.c}">${esc(p.nm)}</b> · ${phaseText(p)}`;
+  $('say').classList.toggle('ln', p.nm.length > 7);
   const A = $('actrow'); A.innerHTML = '';
   if(!G.over && mine){
     if(G.phase === 'throw'){
       // 던지는 법(조심히/크게)은 왼쪽 두 칸 스위치, 던지기 버튼 안에 힘 게이지가 차오른다
       A.insertAdjacentHTML('beforeend', `<div class="modeseg" role="radiogroup" aria-label="던지는 법"><button type="button" class="seg${BIG?'':' on'}" data-big="0" role="radio" aria-checked="${!BIG}">조심히</button><button type="button" class="seg big${BIG?' on':''}" data-big="1" role="radio" aria-checked="${BIG}">크게</button></div>
-        <button class="btn throwbtn${BIG?' big':''}" id="throwBtn" aria-label="꾹 눌렀다 놓아 던지기. ${BIG ? '크게: 명중하면 세 번 던져 가장 좋은 결과, 빗나가면 2칸' : '초록 칸에서 놓으면 명중 한 칸 더'}"><span class="sweet"></span><span class="fill" id="gfill"></span><span class="lbl">꾹 눌렀다 놓기</span><span class="hint">${BIG ? '명중 → 세 번 중 최선 · 빗나감 → 2칸' : '초록에서 놓으면 명중 +1칸'}</span></button>`);
+        <button class="btn throwbtn${BIG?' big':''}" id="throwBtn" aria-label="꾹 눌렀다 놓아 던지기. ${BIG ? '크게: 명중하면 두 번 던져 좋은 결과, 빗나가면 2칸' : '초록 칸에서 놓으면 명중 한 칸 더'}"><span class="sweet"></span><span class="fill" id="gfill"></span><span class="lbl">꾹 눌렀다 놓기</span><span class="hint">${BIG ? '왕채 기회 · 빗나가면 2칸' : '초록에서 놓으면 +1칸'}</span></button>`);
       A.querySelectorAll('.seg').forEach(b => b.onclick = () => { BIG = b.dataset.big === '1'; renderActions(); });
       const tb = $('throwBtn');
       tb.addEventListener('contextmenu', e => e.preventDefault());   // 휴대폰에서 꾹 누를 때 메뉴가 뜨지 않게
@@ -2446,11 +2565,14 @@ function renderActions(){
       tb.addEventListener('keyup', e => { if(e.key===' '||e.key==='Enter') gaugeEnd(e); });
       if(p.gate) addBtn(`${GATE_FEE}수전`, () => send({k:'pay'}), false, p.cash < GATE_FEE);
     }
-    if(G.phase === 'buy'){ addBtn(`세우기 (${buyCost(p.pos)})`, () => send({k:'buy'}), true); addBtn('지나가기', () => send({k:'skip'})); }
-    if(G.phase === 'up'){ addBtn(`${G.bl[p.pos]+1}단계로 올리기 (${upCostNow(p.pos)})`, () => send({k:'up'}), true); addBtn('지나가기', () => send({k:'skip'})); }
-    if(G.phase === 'take'){ addBtn(`인수하기 (${takeCost(p.pos)})`, () => send({k:'take'}), true); addBtn('지나가기', () => send({k:'skip'})); }
+    if(G.phase === 'buy'){ addBtn(`짓기 −${buyCost(p.pos)}`, () => send({k:'buy'}), true); addBtn('지나가기', () => send({k:'skip'})); }
+    if(G.phase === 'up'){ addBtn(`올리기 −${upCostNow(p.pos)}`, () => send({k:'up'}), true); addBtn('지나가기', () => send({k:'skip'})); }
+    if(G.phase === 'take'){ addBtn(`가져오기 −${takeCost(p.pos)}`, () => send({k:'take'}), true); addBtn('지나가기', () => send({k:'skip'})); }
     if(G.phase === 'card'){ addBtn('카드 읽음', () => send({k:'ok'}), true); }
   }
+  A.classList.toggle('gate', !G.over && mine && G.phase === 'throw' && !!p.gate);
+  A.classList.toggle('ask', !G.over && mine && ['buy','up','take'].includes(G.phase));
+  dealCard(p); drawCoach(p);
   { const fs = !!(document.fullscreenElement || document.webkitFullscreenElement), b = $('fsBtn');
     if(b.dataset.fs !== String(fs)){ b.dataset.fs = fs; b.innerHTML = fs ? ICON.unfs : ICON.fs; b.title = fs ? '창 모드' : '전체화면'; b.setAttribute('aria-label', b.title); } }
 }
@@ -2553,7 +2675,8 @@ function showOver(){
 }
 function showRules(){
   openSheet(`<h2>규칙</h2><div class="rules">
-  <p><b>저포 던지기.</b> 버튼을 꾹 누르면 힘 게이지가 오르내리고, 놓으면 막대 다섯 개가 굴러요. 게이지가 70~85(초록)에서 놓으면 <b>명중 +1칸</b>. 던지기 전에 <b>조심히 / 크게</b>를 고를 수 있어요. <b>조심히</b> 던지면 왕채가 잘 안 나와요(왕채가 나와도 절반은 막대가 한 번 더 굴러요). <b>크게</b> 던져 명중하면 막대를 세 번 던져 가장 좋은 결과(왕채 먼저)를 쓰고, 빗나가면 막대가 흩어져 2칸만 가요(게임용). 막대는 한쪽이 흰 면, 한쪽이 검은 면이고, 두 막대에는 흰 면에 꿩(<span class="hz">雉</span>), 검은 면에 소(<span class="hz">牛</span>)가 그려져 있어요. 모양의 이름과 점수는 당나라 이고의 『오목경』에서 왔고, 칸 수는 게임용이에요.</p>
+  <div class="quick"><b>한눈에</b><ol><li>버튼을 꾹 누르고 초록 띠에서 놓아 막대를 던져요.</li><li>빈 땅에 서면 건물을 지어요. 점수가 오르고, 상대가 밟을 때마다 돈을 받아요.</li><li>출발을 지날 때마다 봉급을 받고 관등이 올라요.</li><li>660년이 왔을 때 <b>점수가 높은 사람</b>이 이겨요.</li></ol><button type="button" class="btn" id="coachAgain">첫 판 안내 다시 보기</button></div>
+  <p><b>저포 던지기.</b> 버튼을 꾹 누르면 힘 게이지가 오르내리고, 놓으면 막대 다섯 개가 굴러요. 게이지가 70~85(초록)에서 놓으면 <b>명중 +1칸</b>. 던지기 전에 <b>조심히 / 크게</b>를 고를 수 있어요. <b>조심히</b> 던지면 왕채가 잘 안 나와요(왕채가 나와도 절반은 막대가 한 번 더 굴러요). <b>크게</b> 던져 명중하면 막대를 두 번 던져 좋은 결과(왕채 먼저)를 쓰고, 명중 띠는 절반으로 좁아져요. 빗나가면 막대가 흩어져 2칸만 가요(게임용). 막대는 한쪽이 흰 면, 한쪽이 검은 면이고, 두 막대에는 흰 면에 꿩(<span class="hz">雉</span>), 검은 면에 소(<span class="hz">牛</span>)가 그려져 있어요. 모양의 이름과 점수는 당나라 이고의 『오목경』에서 왔고, 칸 수는 게임용이에요.</p>
   <div style="overflow-x:auto"><table><tr><th>모양</th><th>『오목경』</th><th>칸</th><th></th></tr>
   ${OUT.map(o => `<tr><td>${o.rare ? '희귀자 (𢳚, 대부분의 글꼴에 없는 한자)' : `<span class="hz">${o.zh}</span> ${o.ko}`}<div class="muted" style="font-size:11px">${o.how}</div></td><td>${o.pts ?? '—'}</td><td>${o.move}</td><td>${o.king?'왕채 · 한 번 더':'맹채'}</td></tr>`).join('')}</table></div>
   <p><b>왕채</b>(노·치·독·백)가 나오거나, 다른 사람이 있는 칸에 서면(<span class="hz">擊馬</span>) 한 번 더 던져요. — 『오목경』 「<span class="hz">凡擊馬及王采皆又投</span>」</p>
@@ -2572,6 +2695,7 @@ function showRules(){
   <p><b>AI 사용 안내.</b> 이 게임의 코드, 그림, 이야기 문장은 생성형 AI(Claude)의 도움을 받아 만들었어요. 인물의 모습과 게임 속 인물이 하는 말은 상상해 만든 창작이며 실제 모습이나 실제로 한 말이 아니에요. 역사 기록은 출처를 표시했고, 확인하지 못한 것은 '확인 중'으로 남겼어요.</p>
   <p class="muted">기록·설화·창작·재현 이름·확인 중 표시는 칸과 카드에 붙어 있어요. 칸을 누르면 설명과 출처가 나와요.</p>
   <p class="muted">사건은 대부분 『삼국사기』(1145년, 고려)에서 가져왔어요. 백제가 망하고 500년 가까이 지나 쓴 책이라, 의자왕 때 기사처럼 나라가 망한 까닭을 설명하려는 시각이 들어갔다는 견해도 있어요. 중국의 책봉은 백제 왕이 받은 외교 칭호라서 게임에서는 포(나루) 수입으로 나타냈어요.</p></div>`, 'rules');
+  $('coachAgain').onclick = () => { coachSeen = {}; coachOff = false; coachSave(); closeSheet(); if(G && !G.over) renderActions(); };
 }
 
 /* =====================================================================
@@ -2718,6 +2842,7 @@ setInterval(turnClock, 200);
 const myTurn = () => G && !G.over && ME && ME.includes(cur().id);
 function send(a){
   if(!myTurn()) return;
+  coachDone();
   a = { ...a, s: G.seq };
   if(isHostSide()) act(cur().id, a);
   else { NET.n = (NET.n||0) + 1; NET.r.presence({ it:{ n:NET.n, pid:cur().id, a } }).catch(()=>{}); }
@@ -2730,7 +2855,7 @@ function enterGame(){
   for(const k in DISP) delete DISP[k];
   lastEvtN = 0; lastNoteN = G.note?.n || 0; lastThrowN = G.last?.n || 0; lastFxN = G.last?.n || 0;
   $('lobby').hidden = true; if($('lobbyBg')) $('lobbyBg').hidden = true; $('game').hidden = false; document.body.classList.add('ingame');
-  buildBoard(); wireSide(); sizeBoard(); requestAnimationFrame(() => { render(); fitBoard(); }); setTimeout(fitBoard, 300);
+  namesFor = 0; buildBoard(); wireSide(); sizeBoard(); requestAnimationFrame(() => { render(); fitBoard(); }); setTimeout(fitBoard, 300);
 }
 
 const seatState = [{ nm:'나', who:'me' }, { nm:'컴퓨터 1', who:'ai' }, { nm:'컴퓨터 2', who:'off' }, { nm:'컴퓨터 3', who:'off' }];
