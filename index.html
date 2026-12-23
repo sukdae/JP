@@ -1152,6 +1152,13 @@ input[type=text]::placeholder{color:#776044;opacity:1}
 #game > #center #actrow.gate .throwbtn > .face{padding-right:25%}
 /* 유물 카드가 펼쳐진 동안에는 뒤에 반쯤 가려진 '카드 읽음' 단추를 감춘다(카드의 '읽었어요'로 넘어간다) */
 body:has(#sheet[data-mode=card]:not([hidden])) #actrow{visibility:hidden}
+/* [Q25-방] */
+#waiting .uj_no{font-family:var(--display);font-size:34px;letter-spacing:.18em;line-height:1.15;color:#ffe3a0}
+#waiting .uj_ppl{display:flex;flex-wrap:wrap;gap:5px}
+#waiting .uj_ppl span{padding:.15em .6em;border-radius:6px;background:#f8efda;color:#2a1a12;font-size:14px;overflow-wrap:anywhere}
+#uj_box{position:absolute;left:50%;top:50%;width:380px;margin:-86px 0 0 -190px;padding:16px 20px;z-index:60;border:2px solid #a9834a;border-radius:10px;background:var(--u-paper,#f6ecd2);color:#2a1a12;box-shadow:0 0 0 5px #5b3021,0 0 0 6px var(--u-ink,#2a1512),7px 10px 0 4px rgba(20,8,10,.35);text-align:center}
+#uj_box b{font-family:var(--display);font-size:20px;color:#6e2318}#uj_box p{margin:6px 0 12px;font-size:14px;line-height:1.55;word-break:keep-all}#uj_box .row{justify-content:center}
+#ujWait{margin:0;font-size:13px;color:#f0d9b0}
 /*Q25CSS*/
 </style>
 
@@ -1189,7 +1196,7 @@ body:has(#sheet[data-mode=card]:not([hidden])) #actrow{visibility:hidden}
       <div class="row"><input type="text" id="nick" maxlength="10" placeholder="내 이름 (10자까지)"></div>
       <div class="row lvrow" role="radiogroup" aria-label="판 길이 (방장이 정함)"><span class="muted">판 길이</span><label><input type="radio" name="lenRoom" value="short" checked> 짧은 판 <small class="muted">6턴</small></label><label><input type="radio" name="lenRoom" value="long"> 긴 판 <small class="muted">12턴</small></label></div>
     
-      <div class="row"><button class="btn main" id="mkRoom">방 만들기</button><input type="text" id="code" maxlength="6" placeholder="방 번호" style="max-width:120px"><button class="btn" id="joinRoom">들어가기</button></div>
+      <div class="row"><button class="btn main" id="mkRoom">방 만들기</button><input type="text" id="code" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="방 번호" style="max-width:120px"><button class="btn" id="joinRoom">들어가기</button></div>
     </div>
     <div id="waiting" hidden style="display:flex;flex-direction:column;gap:8px"></div>
   </div>
@@ -2861,6 +2868,7 @@ function drawTokens(hopIds){
     const gap = n > 1 ? Math.min(.29, .62 / (n - 1)) * u : 0, hop = !!hopIds && hopIds.includes(p.id), st = el.style;
     st.setProperty('--qh', ps.h.toFixed(1) + 'px');   // 뛰는 높이
     if(hop) st.setProperty('--ql', Math.sign(gridPos(at)[1] - gridPos(el.qFrom)[1]) * 8 + 'deg');   // 가는 쪽으로 기울기
+    if(hop && !far){ st.transition = 'none'; void el.offsetWidth; st.transition = ''; void el.offsetWidth; }
     if(far){ st.transition = 'none'; st.zIndex = ''; el.classList.remove('hop', 'drop'); }   // 멀리 갈 때는 저포 판 뒤로 미끄러지지 않고 새 칸에 내려앉는다
     qboard3_place(el, x + (n > 2 ? u * .06 : 0) - i * gap, r === 1 || r === 9 ? y : y - i * u * .02, 100 + r * 10 + 5 - i, ps);
     const ck = [p.c, p.rank, p.nm, lookOf(p, k)].join('|');   // 말 그림은 관등·색·이름이 바뀔 때만 새로
@@ -2942,6 +2950,7 @@ function qperf_html(el, h, face, fk){ if(!el) return; const key = h + '\u0002' +
 /* [Q25-여정] 판 위에서: 돈·점수는 말이 도착한 뒤에 바꾸고 얼마가 오르내렸는지 카드 곁에 잠깐 띄운다. 앞선 사람은 '선두' 표시. 규칙 계산은 그대로다 */
 const qx_prev = {};
 function qx_panels(){
+  uj_turn();
   const lead = qx_lead();
   G.players.forEach((q,i) => drawTray(q, i));
   G.players.forEach((q,i) => {
@@ -2972,6 +2981,7 @@ function qx_over(){ if(qx_over.t || overShown) return; let still = 0; const go =
 let qx_set = null;   // 지금 판을 어떻게 시작했는지 { solo, ep, nm, lv, short } 또는 { seats, short }
 const qx_get = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }, qx_put = (k, v) => { try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } };
 function qx_begin(s){
+  uj_leave();
   qx_set = s; SOLO.on = !!s.solo;
   if(s.solo){ const E = EPS[s.ep]; SOLO.ep = s.ep;
     startGame(newGame([{ id:'Y', nm:s.nm, c:'#e2574c', bonus:[200,0,0][s.lv] }, { id:'B', nm:E.lv[s.lv], ai:true, lv:s.lv, c:s.ep === 1 ? '#a77bc4' : '#e0c27a', bonus:[0,0,200][s.lv] }], { short:s.short })); ME = ['Y']; }
@@ -3464,9 +3474,9 @@ function showOver(){
       <h2><span style="color:${win.c}">${esc(win.nm)}</span>의 승리</h2><p class="why">${why}</p>
       <div class="scores">${rows.map(({p,s}, n) => `<div class="sc${p === win ? ' win' : ''}"><span class="rk">${n + 1}</span><span class="nm" style="--pc:${p.c}">${esc(p.nm)}${p.out ? ' <small>(탈락)</small>' : ''}</span><b>${s.total}<small>점</small></b>
         <span class="parts">건물 ${s.props} · 무리 ${s.groups} · 도장 ${s.stamps} · 관등 ${s.rank} · 오수전 ${s.cash}</span></div>`).join('')}</div>
-      <div class="row">${!NET && qx_set ? '<button class="btn main" id="qxMore">한 판 더</button><button class="btn" id="again">처음 화면으로</button>' : '<button class="btn main" id="again">처음 화면으로</button>'}</div>
+      <div class="row">${!NET && qx_set ? '<button class="btn main" id="qxMore">한 판 더</button><button class="btn" id="again">처음 화면으로</button>' : (NET && NET.host ? '<button class="btn main" id="ujMore">한 판 더</button><button class="btn" id="again">처음 화면으로</button>' : '<button class="btn main" id="again">처음 화면으로</button>')}</div>${NET ? `<p id="ujWait">${NET.host ? '지금 방에 있는 사람들과 새 판을 열어요.' : '방장이 한 판 더를 누르면 같이 시작해요.'}</p>` : ''}
     </div>${sabiCard()}`;
-  $('over').hidden = false; $('again').onclick = () => location.reload(); if($('qxMore')) $('qxMore').onclick = () => { qx_clear(); qx_begin(qx_set); };
+  $('over').hidden = false; $('again').onclick = () => location.reload(); if($('ujMore')) $('ujMore').onclick = uj_again; if($('qxMore')) $('qxMore').onclick = () => { qx_clear(); qx_begin(qx_set); };
   if(SOLO.on){ const won = win.id === 'Y', E = EPS[SOLO.ep] || EPS[2]; $('over').hidden = true; story(won ? E.win : E.lose, E.src, E.kinds[won ? 1 : 2]).then(() => { $('over').hidden = false; }); }
 }
 function showRules(){
@@ -3998,7 +4008,7 @@ function drawSeats(){
   $('seats').innerHTML = seatState.map((s,i) => `<div class="seat"><span class="dot">${chibi({ id:'L'+i, c:COLORS[i], rank:0, nm:s.nm }, i)}</span>
     <input type="text" id="sn${i}" value="${esc(s.nm)}" maxlength="10" style="max-width:150px" aria-label="${i+1}번 자리 이름">
     <select id="sw${i}" aria-label="${i+1}번 자리"><option value="me"${s.who==='me'?' selected':''}>사람</option><option value="ai"${s.who==='ai'?' selected':''}>컴퓨터</option><option value="off"${s.who==='off'?' selected':''}>비움</option></select></div>`).join('');
-  seatState.forEach((s,i) => { $('sn'+i).oninput = e => s.nm = e.target.value; $('sw'+i).onchange = e => s.who = e.target.value; });
+  seatState.forEach((s,i) => { $('sn'+i).oninput = e => s.nm = e.target.value; $('sw'+i).onchange = e => { s.who = e.target.value; if(s.who !== 'off' && /^(나|컴퓨터( \d)?|친구 \d|)$/.test(s.nm.trim())){ s.nm = s.who === 'ai' ? `컴퓨터 ${i || 4}` : i ? `친구 ${i}` : '나'; $('sn'+i).value = s.nm; } }; });
 }
 $('startLocal').onclick = () => {
   const seats = seatState.map((s,i) => ({ ...s, id:'L'+i })).filter(s => s.who !== 'off');
@@ -4017,7 +4027,7 @@ addEventListener('dblclick', e => { if(!typing(e)) e.preventDefault(); }, { pass
 fitStage();
 $('goSingle').onclick = () => showMenu('menuSingle');
 $('goMulti').onclick = () => showMenu('menuMulti');
-document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => showMenu('menuMain'));
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { uj_leave(); showMenu('menuMain'); });
 // 전체화면: 버튼을 누를 때만 (브라우저가 허락하지 않으면 안내만)
 // 전체화면 + 가로 고정: 처음 화면을 누를 때 저절로 (브라우저는 누르기 전엔 허락하지 않음).
 // '창 모드'를 직접 누르면 그 뒤로는 저절로 하지 않는다. 안 되는 곳(아이폰 사파리, 일부 임베드)에서는 조용히 넘어간다.
@@ -4086,7 +4096,7 @@ async function firebaseRoom(){
       subs.forEach(f => f({ peers: list }));
     });
     return {
-      presence(o){ Object.assign(mine, o); return D.set(meRef, { j: JSON.stringify(mine), t: joined }); },
+      presence(o){ Object.assign(mine, o); D.onDisconnect(meRef).remove().catch(() => {}); return D.set(meRef, { j: JSON.stringify(mine), t: joined }); },
       onPeers(f){ subs.push(f); },
       peers(){ return list; },
     };
@@ -4099,16 +4109,65 @@ let ROOM = null;
   $('roomNote').textContent = '방을 만들고 방 번호를 친구에게 알려 주세요. 2~4명.';
   $('roomCtl').hidden = false;
 })();
+/* [Q25-방] 온라인 방과 한 기기 둘이 하기에서 막히던 곳. 규칙 계산은 그대로다 */
+/* 기다리는 방에서 나가기: 이름을 지우면 다른 사람 목록에서 빠진다 */
+function uj_leave(){ const n = NET; if(!n) return; NET = null; uj_miss.t = 0; try{ n.r.presence({ nick:null, host:null, it:null, st:null })?.catch?.(() => {}); n.r.leave?.(); }catch(e){} $('waiting').hidden = true; if(ROOM) $('roomCtl').hidden = false; $('roomNote').textContent = UJ_NOTE; }
+const UJ_NOTE = '방을 만들고 방 번호를 친구에게 알려 주세요. 2~4명.', UJ_GRACE = 6000;   // 잠깐 끊긴 것(화면 잠금 등)은 6초까지 기다린다
+const uj_people = () => NET ? NET.r.peers().filter(p => p.kind === 'viewer' && p.presence && p.presence.nick) : [];
+/* 내 이름이 목록에서 사라졌으면(연결이 끊겼다 돌아옴) 다시 알린다 */
+function uj_hello(people){ if(people.some(p => p.isMe && p.sameTab) || Date.now() - (NET.hi || 0) < 1500) return; NET.hi = Date.now(); NET.r.presence({ nick:NET.nick, host:NET.host }).catch(() => {}); }
+const uj_miss = {};
+/* 방장: 나간 사람 자리는 컴퓨터가 대신 두고, 돌아오면 돌려준다. 손님: 방장이 나가면 갇히지 않게 고를 것을 보인다 */
+setInterval(() => {
+  if(!NET || !G || G.over){ if($('uj_box')) $('uj_box').remove(); return; }
+  const people = uj_people(), now = Date.now(); uj_hello(people);
+  if(!people.some(p => p.isMe && p.sameTab)) return;   // 내 연결이 끊긴 동안에는 남을 판단하지 않는다
+  if(NET.host){
+    if(gauge.on || animating()) return;
+    let ch = 0;
+    for(const p of G.players){ if(ME.includes(p.id) || (p.ai && !p.gone)) continue;
+      const on = people.some(q => q.peer === p.id); if(on) uj_miss[p.id] = 0; else uj_miss[p.id] = uj_miss[p.id] || now;
+      if(!on && !p.gone && !p.out && now - uj_miss[p.id] > UJ_GRACE){ p.gone = 1; p.ai = true; ch = 1; note(`${p.nm} 님이 나가서 컴퓨터가 대신 둬요`); }
+      else if(on && p.gone){ p.gone = 0; p.ai = false; ch = 1; note(`${p.nm} 님이 돌아왔어요`); } }
+    if(ch) done();
+  } else {
+    const on = people.some(p => p.presence.host); uj_miss.t = on ? 0 : uj_miss.t || now;
+    if(on){ if($('uj_box')) $('uj_box').remove(); } else if(now - uj_miss.t > UJ_GRACE && !$('uj_box')) uj_hostGone();
+  }
+}, 700);
+function uj_hostGone(){
+  const mine = G.players.some(p => ME.includes(p.id) && !p.out), e = document.createElement('div'); e.id = 'uj_box'; e.setAttribute('role', 'alertdialog'); e.setAttribute('aria-label', '방장이 나갔어요');
+  e.innerHTML = `<b>방장이 나갔어요</b><p>${mine ? '돌아오면 그대로 이어져요. 기다리지 않으려면 남은 자리를 컴퓨터에 맡기고 혼자 이어서 할 수 있어요.' : '돌아오면 그대로 이어져요.'}</p><div class="row">${mine ? '<button class="btn main" id="ujGo">혼자 이어서 하기</button>' : ''}<button class="btn" id="ujHome">처음 화면으로</button></div>`;
+  $('game').appendChild(e); $('ujHome').onclick = () => location.reload(); if($('ujGo')) $('ujGo').onclick = uj_alone;
+}
+/* 방을 떠나 이 기기의 판으로 바꾼다. 이때부터는 저장도 된다 */
+function uj_alone(){
+  uj_leave(); $('uj_box')?.remove(); G.players.forEach(p => { p.gone = 0; p.ai = !ME.includes(p.id); });
+  qx_set = { seats: G.players.map(p => ({ id:p.id, nm:p.nm, who:p.ai ? 'ai' : 'me' })), short:G.short };
+  toastSay('이제 이 기기에서 이어서 해요'); done();
+}
+/* 방장: 지금 방에 있는 사람들과 한 판 더. 손님 화면은 새 판이 오면 저절로 넘어간다 */
+function uj_again(){
+  const people = uj_people().slice(0, 4), me = people.find(p => p.isMe && p.sameTab); if(!me || people.length < 2){ $('ujWait').textContent = '방에 남은 사람이 없어요. 처음 화면에서 새 방을 만들어 주세요.'; return; }
+  const short = G.short; qx_clear(); startGame(newGame(people.map(p => ({ id:p.peer, nm:p.presence.nick })), { short })); ME = [me.peer]; NET.gid = (NET.gid || 0) + 1; G.gid = NET.gid; enterGame(); publish();
+}
+/* 한 기기에서 사람이 둘 이상이면 차례가 넘어갈 때 누구 차례인지 알린다 */
+let uj_who = null;
+function uj_turn(){ if(NET || !ME || ME.length < 2 || G.over || !G.last){ uj_who = G.over ? null : cur().id; return; } const p = cur(); if(p.id === uj_who) return; uj_who = p.id; if(!p.ai && ($('bubble')?.style.opacity | 0) === 0) toastSay(`${p.nm} 차례예요`); }
 async function openRoom(code, host){
   const nick = ($('nick').value || '').trim().slice(0,10) || (host ? '방장' : '손님');
+  if($('nick').value.trim()) qx_put('jeopo-nick', nick);
   let r;
   try{ r = await ROOM.join('jeopo-' + code); }catch(e){ return alertLobby('방에 들어가지 못했어요. 잠시 뒤 다시 해 보세요.'); }
   NET = { r, host, code, nick, seen:{} };
   await r.presence({ nick, host, it:null, st:null }).catch(()=>{});
   $('roomCtl').hidden = true; $('waiting').hidden = false;
-  r.onPeers(ch => onRoom(ch.peers));
+  $('roomNote').textContent = host ? '이 번호를 친구에게 알려 주세요.' : '들어간 방 번호';
+  r.onPeers(ch => { if(NET && NET.r === r) onRoom(ch.peers); });
   onRoom(r.peers());
 }
+if(typeof qx_get('jeopo-nick') === 'string') $('nick').value = qx_get('jeopo-nick').slice(0, 10);
+$('code').onkeydown = e => { if(e.key === 'Enter') $('joinRoom').click(); };
 $('mkRoom').onclick = () => openRoom(String(Math.floor(1000 + Math.random()*9000)), true);
 $('joinRoom').onclick = () => { const c = ($('code').value||'').trim(); if(!/^\d{4}$/.test(c)) return alertLobby('방 번호 네 자리를 입력해 주세요.'); openRoom(c, false); };
 function onRoom(peers){
@@ -4116,13 +4175,16 @@ function onRoom(peers){
   const people = peers.filter(p => p.kind === 'viewer' && p.presence && p.presence.nick);
   if(!G){
     const hostPeer = people.find(p => p.presence.host);
-    $('waiting').innerHTML = `<b>방 번호 ${NET.code}</b><div class="muted" style="font-size:14px">${people.map(p => esc(p.presence.nick) + (p.presence.host?' (방장)':'') + (p.isMe&&p.sameTab?' · 나':'')).join(', ') || '연결하는 중…'}</div>` +
-      (NET.host ? `<div class="row"><button class="btn main" id="goRoom" ${people.length<2?'disabled':''}>판 열기 (${Math.min(people.length,4)}명)</button></div>` : `<div class="muted" style="font-size:13px">${hostPeer ? '방장이 판을 열기를 기다리는 중…' : '방장을 찾는 중… 방 번호가 맞는지 확인해 주세요.'}</div>`);
+    uj_hello(people); const n = Math.min(people.length, 4);
+    $('waiting').innerHTML = `<div class="uj_no" aria-label="방 번호 ${NET.code}">${NET.code}</div><div class="uj_ppl">${people.map(p => `<span>${esc(p.presence.nick)}${p.presence.host ? ' (방장)' : ''}${p.isMe && p.sameTab ? ' · 나' : ''}</span>`).join('') || '연결하는 중…'}</div>` +
+      (NET.host ? '' : `<div class="muted" style="font-size:14px">${hostPeer ? '방장이 판을 열면 바로 시작해요.' : '이 번호의 방을 찾지 못했어요. 번호를 확인해 주세요.'}</div>`) +
+      `<div class="row">${NET.host ? `<button class="btn main" id="goRoom" ${n < 2 ? 'disabled' : ''}>${n < 2 ? '친구를 기다리는 중…' : `판 열기 (${n}명)`}</button>` : ''}<button class="btn" id="ujOut">${NET.host || hostPeer ? '방에서 나가기' : '번호 다시 넣기'}</button></div>`;
+    $('ujOut').onclick = () => { const again = !NET.host && !hostPeer; uj_leave(); if(again){ $('code').value = ''; $('code').focus(); } };
     if(NET.host && $('goRoom')) $('goRoom').onclick = () => {
       startGame(newGame(people.slice(0,4).map(p => ({ id:p.peer, nm:p.presence.nick })), { short: lenOf('lenRoom') })); ME = [people.find(p => p.isMe && p.sameTab).peer];
       enterGame(); publish();
     };
-    if(!NET.host && hostPeer && hostPeer.presence.st){ G = JSON.parse(JSON.stringify(hostPeer.presence.st)); ME = [people.find(p => p.isMe && p.sameTab)?.peer]; enterGame(); }
+    if(!NET.host && hostPeer && hostPeer.presence.st){ G = JSON.parse(JSON.stringify(hostPeer.presence.st)); ME = [people.find(p => p.isMe && p.sameTab)?.peer]; enterGame(); if(!G.players.some(p => ME.includes(p.id))) setTimeout(() => toastSay('이미 시작한 판이라 구경만 할 수 있어요'), 2600); }
     return;
   }
   if(NET.host){
@@ -4134,7 +4196,7 @@ function onRoom(peers){
     }
   } else {
     const hostPeer = people.find(p => p.presence.host);
-    if(hostPeer && hostPeer.presence.st && hostPeer.presence.st.seq !== G.seq){ G = JSON.parse(JSON.stringify(hostPeer.presence.st)); render(); }
+    if(hostPeer && hostPeer.presence.st && (hostPeer.presence.st.seq !== G.seq || (hostPeer.presence.st.gid || 0) !== (G.gid || 0))){ const again = (hostPeer.presence.st.gid || 0) !== (G.gid || 0); if(again) qx_clear(); G = JSON.parse(JSON.stringify(hostPeer.presence.st)); if(again) enterGame(); else render(); }
   }
 }
 </script>
